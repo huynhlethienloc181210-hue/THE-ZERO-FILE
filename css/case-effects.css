@@ -1,0 +1,58 @@
+/* THE ZERO FILE — realistic velvet theatre curtains */
+.zf-case-curtain{
+  position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;
+  isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#171014 0%,#08090b 72%);
+  pointer-events:all;opacity:1;
+}
+.zf-curtain-panel{
+  position:absolute;top:-1%;bottom:-1%;width:52%;overflow:hidden;
+  background-color:#591522;
+  /* Deep, irregular velvet pleats: alternating raised folds and narrow shadow valleys. */
+  background-image:
+    linear-gradient(90deg,rgba(10,2,5,.72) 0%,transparent 8%,rgba(255,190,165,.10) 13%,rgba(255,220,200,.19) 17%,rgba(12,2,6,.43) 22%,transparent 28%,rgba(255,190,165,.13) 34%,rgba(8,1,4,.46) 40%,transparent 47%,rgba(255,205,180,.17) 53%,rgba(10,1,5,.48) 59%,transparent 66%,rgba(255,195,175,.12) 73%,rgba(8,1,4,.46) 80%,transparent 87%,rgba(255,210,190,.14) 93%,rgba(8,1,4,.62) 100%),
+    repeating-linear-gradient(90deg,#310a13 0%,#671b2a 3.5%,#9b3543 6.5%,#681724 9%,#350a14 12.5%,#761e30 16%,#a13b49 19%,#4b101c 23%);
+  box-shadow:inset 0 0 45px rgba(0,0,0,.56),inset 0 0 110px rgba(0,0,0,.25),0 0 38px rgba(0,0,0,.65);
+  will-change:transform;backface-visibility:hidden;
+  transition:transform 2.75s cubic-bezier(.62,.02,.24,1);
+}
+.zf-curtain-panel:before,.zf-curtain-panel:after{content:"";position:absolute;inset:0;pointer-events:none;}
+/* Soft velvet sheen running down the fabric, with subtle texture and depth. */
+.zf-curtain-panel:before{
+  background:
+    linear-gradient(180deg,rgba(255,210,190,.16),transparent 13%,transparent 78%,rgba(0,0,0,.38)),
+    repeating-linear-gradient(90deg,transparent 0 2.5%,rgba(255,218,198,.10) 3.1%,transparent 4.2% 7.5%,rgba(0,0,0,.25) 8.5%,transparent 10.5% 13%);
+  mix-blend-mode:screen;opacity:.82;
+}
+/* Soft curved shade at the inner edge makes the two panels feel like heavy cloth. */
+.zf-curtain-panel:after{
+  background:linear-gradient(90deg,rgba(0,0,0,.42),transparent 12% 78%,rgba(0,0,0,.48)),
+    radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(10,0,4,.18) 100%);
+  opacity:.9;
+}
+.zf-curtain-left{left:0;right:auto;transform-origin:left center;border-right:2px solid rgba(206,157,112,.72);}
+.zf-curtain-right{left:auto;right:0;transform-origin:right center;border-left:2px solid rgba(206,157,112,.72);}
+.zf-curtain-left:after{box-shadow:inset -15px 0 18px -16px rgba(255,220,190,.8);}
+.zf-curtain-right:after{box-shadow:inset 15px 0 18px -16px rgba(255,220,190,.8);}
+.zf-curtain-title{
+  position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:16px;
+  text-align:center;padding:24px 30px;color:#eee3d1;opacity:0;
+  transform:translateY(14px) scale(.965);
+  transition:opacity .9s ease,transform 1.05s cubic-bezier(.2,.75,.25,1);
+  text-shadow:0 4px 24px #000,0 0 48px rgba(0,0,0,.8);pointer-events:none;
+}
+.zf-curtain-title span,.zf-curtain-title i{font:10px/1.6 'Roboto Mono',monospace;letter-spacing:.24em;color:#e0b98e;font-style:normal;}
+.zf-curtain-title strong{font:clamp(38px,7vw,76px)/1 'Playfair Display',Georgia,serif;letter-spacing:.11em;color:#f1dfc5;}
+/* Gather the heavy fabric toward the outer edges instead of sliding flat panels away. */
+.zf-case-curtain.is-opening .zf-curtain-left{transform:scaleX(.20) skewY(-.35deg);transition-delay:0s;}
+.zf-case-curtain.is-opening .zf-curtain-right{transform:scaleX(.20) skewY(.35deg);transition-delay:.34s;}
+.zf-case-curtain.is-revealed .zf-curtain-title{opacity:1;transform:translateY(0) scale(1);}
+.zf-case-curtain.is-gone{opacity:0;transition:opacity .85s ease;pointer-events:none;}
+.zf-case-curtain.is-reduced .zf-curtain-left{transform:scaleX(.2);}
+.zf-case-curtain.is-reduced .zf-curtain-right{transform:scaleX(.2);}
+.zf-case-curtain.is-reduced .zf-curtain-title{opacity:1;transform:none;}
+@media(max-width:600px){
+  .zf-curtain-title{gap:12px;padding:20px}
+  .zf-curtain-title span,.zf-curtain-title i{font-size:9px;letter-spacing:.15em}
+  .zf-curtain-panel{width:53%;}
+}
+@media(prefers-reduced-motion:reduce){.zf-curtain-panel,.zf-curtain-title,.zf-case-curtain{transition:none!important;}}

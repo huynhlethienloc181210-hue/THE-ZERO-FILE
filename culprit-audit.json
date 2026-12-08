@@ -1,0 +1,115 @@
+[
+  {
+    "case": "case_001",
+    "title": "Kho lưu trữ im lặng",
+    "culprits": [
+      "Lê Quốc Bảo",
+      "Đỗ Khánh Linh"
+    ],
+    "solutionAvailable": true
+  },
+  {
+    "case": "case_002",
+    "title": "Tập tài liệu dự án bị thất lạc",
+    "culprits": [
+      "Lê Nguyễn Bảo Trân"
+    ],
+    "solutionAvailable": true
+  },
+  {
+    "case": "case_003",
+    "title": "Hồ sơ cuộc gọi cuối cùng",
+    "culprits": [
+      "Đặng Hoàng Phúc"
+    ],
+    "solutionAvailable": true
+  },
+  {
+    "case": "case_004",
+    "title": "Bí mật tầng 17",
+    "culprits": [
+      "Lý Minh Khang"
+    ],
+    "solutionAvailable": true
+  },
+  {
+    "case": "case_005",
+    "title": "Bức thư không người gửi",
+    "culprits": [
+      "Nguyễn Tuấn Anh"
+    ],
+    "solutionAvailable": true
+  },
+  {
+    "case": "case_006",
+    "title": "Dấu vết trong phòng thí nghiệm",
+    "culprits": [
+      "Phan Tuấn Kiệt"
+    ],
+    "solutionAvailable": true
+  },
+  {
+    "case": "case_007",
+    "title": "Người quan sát vô danh",
+    "culprits": [
+      "Võ Đức Huy"
+    ],
+    "solutionAvailable": true
+  },
+  {
+    "case": "case_008",
+    "title": "Chiếc chìa khóa thứ hai",
+    "culprits": [
+      "Bùi Quốc Việt"
+    ],
+    "solutionAvailable": true
+  },
+  {
+    "case": "case_009",
+    "title": "Mật mã dưới lớp bụi",
+    "culprits": [
+      "Trần Đức Tài"
+    ],
+    "solutionAvailable": true
+  },
+  {
+    "case": "case_010",
+    "title": "Cuộc hẹn lúc nửa đêm",
+    "culprits": [
+      "Lê Thanh Hưng"
+    ],
+    "solutionAvailable": true
+  },
+  {
+    "case": "case_011",
+    "title": "Bản ghi bị chỉnh sửa",
+    "culprits": [
+      "Đinh Quang Huy"
+    ],
+    "solutionAvailable": true
+  },
+  {
+    "case": "case_012",
+    "title": "Căn phòng không có trong bản vẽ",
+    "culprits": [
+      "Hoàng Minh Đức"
+    ],
+    "solutionAvailable": true
+  },
+  {
+    "case": "case_013",
+    "title": "Mạng lưới sau bức tường",
+    "culprits": [
+      "Phan Quốc Thịnh"
+    ],
+    "solutionAvailable": true
+  },
+  {
+    "case": "case_014",
+    "title": "Hồ sơ cuối cùng: The Zero File",
+    "culprits": [
+      "Vũ Hoàng Sơn"
+    ],
+    "solutionAvailable": true
+  }
+]

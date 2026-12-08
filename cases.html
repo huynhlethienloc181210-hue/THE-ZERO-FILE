@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script>(function(){try{var s=JSON.parse(localStorage.getItem("zeroFile.settings")||"{}");if(s.theme==="light"){document.documentElement.classList.add("zf-light-theme");document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    <link rel="icon" type="image/png" sizes="256x256" href="assets/images/logo.png">
+<meta name="description" content="THE ZERO FILE — Case Archive">
+  <title>Case Archive | THE ZERO FILE</title>
+  <link rel="stylesheet" href="css/cases.css">
+  <link rel="stylesheet" href="css/shared-ui.css">
+</head>
+<body>
+  <div class="archive-shell">
+    <header class="archive-topbar">
+      <a class="archive-brand" href="index.html">
+        <img class="brand-mark brand-logo-image" src="assets/images/logo.png" alt="">
+        <span><strong>THE ZERO FILE</strong><small id="brand-subtitle">HỒ SƠ SỐ 0</small></span>
+      </a>
+      <div class="top-actions" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <section class="archive-hero">
+        <div>
+          <p class="eyebrow" id="hero-eyebrow">SPECIAL INVESTIGATION BUREAU / ARCHIVE</p>
+          <h1 id="hero-title">KHO HỒ SƠ<br><span>ĐIỀU TRA</span></h1>
+          <p class="hero-description" id="hero-description">
+            Mỗi hồ sơ là một vụ việc riêng. Hãy chọn hồ sơ, thu thập dữ kiện và tự tìm ra mối liên hệ bị che khuất.
+          </p>
+        </div>
+        <aside class="archive-hero-side" aria-label="Archive overview">
+          <div class="archive-stats">
+            <div><strong id="case-total">00</strong><span id="stat-total">HỒ SƠ</span></div>
+            <div><strong id="case-completed">00</strong><span id="stat-completed">ĐÃ HOÀN THÀNH</span></div>
+            <div><strong id="chapter-total">04</strong><span id="stat-chapters">CHƯƠNG</span></div>
+          </div>
+          <div class="archive-side-note">
+            <span class="archive-side-kicker" id="archive-side-kicker">ARCHIVE DIRECTORY / 00</span>
+            <strong id="archive-side-title">THE INVESTIGATION INDEX</strong>
+            <p id="archive-side-description">Hệ thống hồ sơ được sắp xếp theo chương. Tiến trình đã hoàn thành sẽ được lưu lại trong tài khoản điều tra.</p>
+            <span class="archive-side-foot" id="archive-side-foot">CLASSIFIED RECORDS · ASTER CITY</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="archive-progress" aria-label="Investigation progress">
+        <div class="progress-copy">
+          <span id="progress-label">TIẾN TRÌNH ĐIỀU TRA</span>
+          <strong id="progress-value">0%</strong>
+        </div>
+        <div class="progress-track"><span id="progress-fill"></span></div>
+      </section>
+
+      <div id="archive-mode-banner" class="archive-message" role="status" aria-live="polite" hidden></div>
+      <div id="archive-message" class="archive-message" role="status" aria-live="polite">
+        Đang kết nối kho dữ liệu...
+      </div>
+
+      <section id="chapter-list" class="chapter-list" aria-live="polite"></section>
+
+      <footer class="archive-footer">
+        <span>THE ZERO FILE</span>
+        <span id="footer-note">THE TRUTH IS NEVER WHAT IT SEEMS.</span>
+      </footer>
+    </main>
+  </div>
+<audio id="background-music" src="assets/audio/Moonlight_Sonata.ogg" loop preload="auto"></audio>
+    <script src="js/cases.js"></script>
+  <script src="js/audio-controls.js"></script>
+<script src="js/site-enhancements.js"></script>
+</body>
+</html>

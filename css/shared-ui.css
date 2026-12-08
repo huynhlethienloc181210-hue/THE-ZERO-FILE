@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* THE ZERO FILE — shared typography and audio UI */
+:root {
+  --zf-font: 'Be Vietnam Pro', Arial, sans-serif;
+  --zf-font-display: 'Playfair Display', Georgia, serif;
+  --zf-font-mono: 'DM Mono', 'Courier New', monospace;
+}
+
+/* Restore the original three-font identity; avoid overriding every child. */
+html, body, button, input, select, textarea {
+  font-family: var(--zf-font);
+}
+body { -webkit-font-smoothing: antialiased; }
+
+h1, h2, h3, h4, h5, h6,
+.brand-name, .archive-hero h1, .chapter-heading h2,
+.story-copy h1, .zero-victim-profile h3 {
+  font-family: var(--zf-font-display);
+}
+
+.archive-label, .eyebrow, .chapter-kicker, .archive-stats span,
+.progress-copy, .case-card-top, .case-meta, .case-action,
+.story-meta, .story-art, .story-footnote,
+.document-label, .document-meta, .document-category,
+.evidence-counter, .evidence-eyebrow, .evidence-panel-heading h3,
+.evidence-item-code, .evidence-detail-top, .zero-eyebrow {
+  font-family: var(--zf-font-mono);
+}
+
+body .zf-settings-panel, body .zf-settings-panel *, body #zf-back-to-top {
+  font-family: var(--zf-font) !important;
+}
+.zf-music-player, .zf-music-player *, .zf-music-player button, #music-toggle-label {
+  font-family: var(--zf-font) !important;
+  letter-spacing: 0 !important;
+}
+.zf-music-player { isolation: isolate; contain: layout paint; }
+
+.zf-music-player {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 9997;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100vw - 36px);
+  padding: 9px 11px;
+  border: 1px solid rgba(200,167,122,.42);
+  background: rgba(17,25,27,.94);
+  color: #e8e1d2;
+  box-shadow: 0 8px 28px rgba(0,0,0,.28);
+  backdrop-filter: blur(10px);
+}
+.zf-music-player button {
+  font-family: var(--zf-font-mono);
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid rgba(200,167,122,.48);
+  background: #223538;
+  color: #e8e1d2;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.zf-music-player button:disabled { opacity: .58; cursor: not-allowed; }
+.zf-music-player label { color: #c8c0b1; font-size: 10px; white-space: nowrap; }
+.zf-music-player input[type="range"] { width: 86px; accent-color: #c8a77a; }
+.zf-music-player .zf-music-status { color: #9ba7a3; font-size: 9px; white-space: nowrap; }
+html.zf-light-theme .zf-music-player {
+  background: rgba(248,246,240,.96);
+  color: #293833;
+  border-color: #cfc6b7;
+  box-shadow: 0 8px 24px rgba(55,60,49,.12);
+}
+html.zf-light-theme .zf-music-player button { background: #eee8dc; color: #354640; border-color: #b8a17e; }
+html.zf-light-theme .zf-music-player label,
+html.zf-light-theme .zf-music-player .zf-music-status { color: #596660; }
+@media (max-width: 560px) {
+  .zf-music-player { left: 10px; bottom: 10px; gap: 6px; padding: 7px; }
+  .zf-music-player input[type="range"] { width: 58px; }
+  .zf-music-player label { display: none; }
+  .zf-music-player .zf-music-status { display: none; }
+}
+
+
+/* v1.4.10 — consistent display typography for large headings in VI and EN */
+.hero-copy h1,
+.section-heading h2,
+.archive-card h2,
+.documents-heading h2,
+.case-heading h1,
+.story-copy h1,
+.document-header h2,
+.document-paper-content h3 {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+
+/* =========================================================
+   v1.4.13 — THE ZERO FILE global themes
+   Light: Vintage Archive / Muted Parchment
+   Dark: Deep Blue Forest / Golden Autumn
+   ========================================================= */
+:root {
+  --zf-bg: #070E14; --zf-surface: #0C1B21; --zf-surface-raised: #10242C;
+  --zf-surface-card: #142B35; --zf-border: #315362; --zf-text: #DDE5E2;
+  --zf-muted: #AABBC0; --zf-accent: #C2AD7D; --zf-button: #193744;
+  --zf-button-text: #E8D7AF;
+}
+html:not(.zf-light-theme) body { background-color: var(--zf-bg) !important; color: var(--zf-text); }
+html:not(.zf-light-theme) :is(.topbar,.main-nav,.sidebar,.panel,.mode-card,.featured-case,.multiplayer-panel,.archive-topbar,.case-card,.archive-message,.chapter-empty,.story-stage,.document-window,.document-reader,.document-list-panel,.evidence-panel,.zero-card,.zero-quiz-question,.zero-culprit-panel) { border-color: var(--zf-border); }
+html:not(.zf-light-theme) :is(.panel,.mode-card,.featured-case,.multiplayer-panel,.archive-topbar,.case-card,.archive-message,.chapter-empty,.document-window,.document-list-panel,.document-reader,.story-stage,.zero-card,.zero-quiz-question,.zero-culprit-panel) { background: var(--zf-surface) !important; color: var(--zf-text); }
+html:not(.zf-light-theme) :is(.nav-link,.nav-item,.profile-button,.language-button,.archive-brand,.back-link,.story-shell .brand) { color: var(--zf-text); }
+html:not(.zf-light-theme) :is(h1,h2,h3,h4,.hero-copy h1,.archive-hero h1,.story-copy h1,.case-heading h1) { color: var(--zf-text); }
+html:not(.zf-light-theme) :is(p,small,.hero-description,.chapter-description,.case-description,.case-subtitle,.document-content,.story-copy>p:last-child) { color: var(--zf-muted); }
+html:not(.zf-light-theme) :is(button,.button-primary,.button-outline,.case-action,.story-controls .primary,.zero-quiz-action.primary,.zero-culprit-actions .primary) { background: var(--zf-button); color: var(--zf-button-text); border-color: var(--zf-border); }
+html:not(.zf-light-theme) :is(button,.button-primary,.button-outline,.case-action):hover { border-color: var(--zf-accent); color: #E8D7AF; }
+html:not(.zf-light-theme) :is(.eyebrow,.archive-label,.chapter-kicker,.story-meta,.document-label,.document-category,.panel-label) { color: var(--zf-accent); }
+html:not(.zf-light-theme) .zf-music-player { background: rgba(7,14,20,.96); color: var(--zf-text); border-color: var(--zf-border); }
+
+html.zf-light-theme { color-scheme: light; --zf-bg:#DCD0BC; --zf-surface:#E8DECE; --zf-surface-raised:#E5D9C5; --zf-surface-card:#F0E8DA; --zf-border:#B8A68D; --zf-text:#49392D; --zf-muted:#6B5C4A; --zf-accent:#806247; --zf-button:#74583F; --zf-button-text:#F4EBDD; }
+html.zf-light-theme body { background: var(--zf-bg) !important; color: var(--zf-text) !important; }
+html.zf-light-theme :is(.topbar,.main-nav,.sidebar,.panel,.mode-card,.featured-case,.multiplayer-panel,.archive-topbar,.case-card,.archive-message,.chapter-empty,.story-stage,.document-window,.document-reader,.document-list-panel,.evidence-panel,.zero-card,.zero-quiz-question,.zero-culprit-panel) { background: var(--zf-surface) !important; color: var(--zf-text) !important; border-color: var(--zf-border) !important; box-shadow: 0 8px 24px rgba(75,57,38,.07); }
+html.zf-light-theme :is(.mode-card:nth-child(even),.document-modal .document-item,.document-modal .document-paper) { background: var(--zf-surface-card) !important; }
+html.zf-light-theme :is(h1,h2,h3,h4,.hero-copy h1,.archive-hero h1,.story-copy h1,.case-heading h1,.archive-brand,.archive-brand strong,.section-heading h2,.mode-card h3,.case-card h3) { color: var(--zf-text) !important; }
+html.zf-light-theme :is(p,small,.hero-description,.chapter-description,.case-description,.case-subtitle,.document-content,.story-copy>p:last-child,.mode-card p,.multiplayer-panel p) { color: var(--zf-muted) !important; }
+html.zf-light-theme :is(.nav-link,.nav-item,.profile-button,.language-button,.archive-topbar .back-link,.archive-topbar button) { color: var(--zf-text) !important; }
+html.zf-light-theme :is(button,.button-primary,.case-action,.story-controls .primary,.zero-quiz-action.primary,.zero-culprit-actions .primary) { background: var(--zf-button) !important; color: var(--zf-button-text) !important; border-color: var(--zf-button) !important; }
+html.zf-light-theme :is(.button-outline,.zero-quiz-action,.zero-culprit-actions button) { background: transparent !important; color: var(--zf-accent) !important; border-color: var(--zf-border) !important; }
+html.zf-light-theme :is(.eyebrow,.archive-label,.chapter-kicker,.story-meta,.document-label,.document-category,.panel-label,.archive-stats span) { color: var(--zf-accent) !important; }
+html.zf-light-theme .story-art { background: linear-gradient(145deg,#CBB99E,#B9A487) !important; color:#49392D !important; border-color:#A99578 !important; }
+html.zf-light-theme .story-art strong { color:#49392D !important; }
+html.zf-light-theme .document-modal { background: rgba(58,45,32,.35) !important; }
+html.zf-light-theme .document-modal .document-reader { background:#D2C2AA !important; }
+html.zf-light-theme .document-modal .document-paper { background:#E8DECE !important; color:#49392D !important; }
+html.zf-light-theme .zf-music-player { background:rgba(232,222,206,.97) !important; color:#49392D !important; border-color:#B8A68D !important; }
+html.zf-light-theme .zf-music-player button { background:#74583F !important; color:#F4EBDD !important; border-color:#74583F !important; }
+html.zf-light-theme #zf-back-to-top { background:#74583F; color:#F4EBDD; border-color:#B8A68D; }
+html.zf-light-theme .story-controls .primary:hover { background:#806247 !important; }
+
+/* Consistent three-font identity, including the archive top strip. */
+html, body, button, input, select, textarea { font-family:'Be Vietnam Pro',Arial,sans-serif; }
+h1,h2,h3,h4,h5,h6,.brand-name,.archive-hero h1,.story-copy h1,.document-header h2 { font-family:'Playfair Display',Georgia,serif; }
+.archive-label,#language-toggle,.archive-topbar small,.story-meta,.story-footnote,.document-label,.document-meta,.case-card-top,.case-meta { font-family:'DM Mono','Courier New',monospace !important; }
+
+
+/* Page-specific surface coverage and controlled background gradients */
+html:not(.zf-light-theme) body { background: #070E14 !important; background-image: radial-gradient(ellipse at 18% 0%, #10242C 0%, transparent 42%) !important; }
+html:not(.zf-light-theme) :is(.overview-grid,.lower-grid,.case-overview-panel,.right-sidebar,.progress-panel,.characters-view,.timeline-view,.deduction-view,.report-view,.evidence-view,.documents-view,.character-card,.timeline-item,.evidence-item,.evidence-detail,.document-paper) { color: #DDE5E2; }
+html:not(.zf-light-theme) :is(.case-overview-panel,.right-sidebar,.progress-panel,.character-card,.timeline-item,.evidence-item,.evidence-detail) { background:#0C1B21 !important; border-color:#315362 !important; }
+html.zf-light-theme body { background:#DCD0BC !important; background-image:none !important; }
+html.zf-light-theme :is(.overview-grid,.lower-grid,.case-overview-panel,.right-sidebar,.progress-panel,.characters-view,.timeline-view,.deduction-view,.report-view,.evidence-view,.documents-view,.character-card,.timeline-item,.evidence-item,.evidence-detail,.document-paper) { color:#49392D !important; }
+html.zf-light-theme :is(.case-overview-panel,.right-sidebar,.progress-panel,.character-card,.timeline-item,.evidence-item,.evidence-detail) { background:#E8DECE !important; border-color:#B8A68D !important; }
+html.zf-light-theme .story-stage { background:linear-gradient(135deg,#E8DECE,#DCD0BC) !important; border-color:#B8A68D !important; }
+html:not(.zf-light-theme) .story-stage { background:linear-gradient(135deg,#0C1B21,#10242C 72%) !important; border-color:#315362 !important; }
+
+/* =========================================================
+   v1.4.14 — softer rounded frames + complete leaderboard themes
+   ========================================================= */
+:root {
+  --zf-radius-card: 18px;
+  --zf-radius-panel: 16px;
+  --zf-radius-control: 9px;
+}
+
+/* Round the main content frames without turning the interface into pills. */
+:is(
+  .topbar, .main-nav, .mode-card, .featured-case, .multiplayer-panel,
+  .ranking-section, .ranking-table-wrap, .archive-card, .footer,
+  .panel, .sidebar, .right-sidebar, .progress-panel, .case-overview-panel,
+  .character-card, .timeline-item, .evidence-item, .evidence-detail,
+  .document-window, .document-reader, .document-list-panel, .evidence-panel,
+  .story-stage, .story-art, .zero-card, .zero-board, .zero-quiz-question,
+  .zero-culprit-panel, .modal-content, .map-modal-content,
+  .zf-settings-panel, .profile-modal, .profile-panel
+) {
+  border-radius: var(--zf-radius-card);
+}
+
+:is(.mode-card, .featured-case, .multiplayer-panel, .ranking-section,
+    .archive-card, .panel, .case-overview-panel, .right-sidebar,
+    .progress-panel, .character-card, .timeline-item, .evidence-item,
+    .evidence-detail, .document-window, .document-reader,
+    .document-list-panel, .evidence-panel, .story-stage,
+    .zero-card, .zero-board, .zero-quiz-question, .zero-culprit-panel) {
+  overflow: hidden;
+}
+
+:is(button, .button-primary, .button-outline, .button-quiet,
+    .case-action, input, select, textarea, .nav-link, .profile-button,
+    .language-button, .text-link) {
+  border-radius: var(--zf-radius-control);
+}
+
+/* Leaderboard had a fixed translucent dark table background. Use theme tokens. */
+.ranking-table-wrap {
+  background: var(--zf-surface) !important;
+  border: 1px solid var(--zf-border) !important;
+  border-radius: var(--zf-radius-panel);
+  overflow: hidden;
+  color: var(--zf-text);
+}
+.ranking-table {
+  background: transparent !important;
+  color: var(--zf-text) !important;
+}
+.ranking-table thead,
+.ranking-table tbody,
+.ranking-table tr {
+  background: transparent !important;
+}
+.ranking-table th {
+  background: var(--zf-surface-raised) !important;
+  color: var(--zf-muted) !important;
+  border-color: var(--zf-border) !important;
+}
+.ranking-table td {
+  background: transparent !important;
+  color: var(--zf-text) !important;
+  border-color: var(--zf-border) !important;
+}
+.ranking-table tbody tr:hover {
+  background: var(--zf-surface-raised) !important;
+}
+.table-note {
+  background: var(--zf-surface-raised) !important;
+  color: var(--zf-muted) !important;
+  border-color: var(--zf-border) !important;
+}
+
+html.zf-light-theme .ranking-table-wrap {
+  background: #E8DECE !important;
+  border-color: #B8A68D !important;
+  color: #49392D !important;
+  box-shadow: 0 8px 24px rgba(75,57,38,.07);
+}
+html.zf-light-theme .ranking-table th {
+  background: #E5D9C5 !important;
+  color: #6B5C4A !important;
+  border-color: #B8A68D !important;
+}
+html.zf-light-theme .ranking-table td {
+  background: #E8DECE !important;
+  color: #49392D !important;
+  border-color: rgba(128,98,71,.22) !important;
+}
+html.zf-light-theme .ranking-table tbody tr:hover {
+  background: #F0E8DA !important;
+}
+html.zf-light-theme .table-note {
+  background: #E5D9C5 !important;
+  color: #6B5C4A !important;
+  border-color: #B8A68D !important;
+}
+html.zf-light-theme .ranking-section .section-heading h2,
+html.zf-light-theme .ranking-section .eyebrow,
+html.zf-light-theme .ranking-section .text-link {
+  color: #49392D !important;
+}
+
+
+/* v1.4.15 — global polish and responsive archive layout */
+:where(.panel,.topbar,.main-nav,.sidebar,.right-sidebar,.progress-panel,.case-header,.case-heading,.map-panel,.case-cover,.document-modal,.document-modal .document-reader,
+.case-overview-panel,.map-panel,.objectives-panel,.related-files-panel,
+.document-window,.document-reader,.document-list-panel,.evidence-panel,
+.evidence-detail,.evidence-item,.character-card,.timeline-item,.deduction-card,
+.report-card,.mode-card,.featured-case,.multiplayer-panel,.ranking-section,
+.ranking-table-wrap,.archive-card,.archive-message,.chapter-empty,.case-card,
+.story-stage,.story-art,.zero-card,.zero-board,.zero-quiz-question,
+.zero-culprit-panel,.profile-modal,.profile-panel,.modal-content,
+.map-modal-content,.zf-settings-panel,.zf-setting,.archive-side-note) {
+  border-radius: 16px;
+}
+:where(.objective-item,.file-card,.document-item,.evidence-row,.timeline-row) { border-radius: 10px; }
+:where(.panel,.case-overview-panel,.objectives-panel,.related-files-panel,
+.right-sidebar,.progress-panel,.ranking-table-wrap,.archive-side-note,
+.case-card,.document-window,.document-reader,.evidence-panel,.story-stage) {
+  overflow: hidden;
+}
+.primary-task-row { align-items: start; }
+.primary-task-row > span { padding-top: 2px; }
+.primary-task-row > strong {
+  display: block;
+  text-align: justify;
+  text-justify: inter-word;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.objective-list { gap: 13px; }
+.objective-item { align-items: flex-start; padding: 4px 2px; }
+.objective-item .custom-check { margin-top: 2px; }
+.objective-copy { display: grid; gap: 4px; min-width: 0; }
+.objective-title { color: var(--zf-text); font-size: 12px; font-weight: 600; line-height: 1.55; }
+.objective-description { color: var(--zf-muted); font-size: 11px; font-weight: 400; line-height: 1.65; }
+.objective-item input:checked ~ .objective-copy .objective-title { color: var(--zf-muted); text-decoration: line-through; }
+.objective-item input:checked ~ .objective-copy .objective-description { opacity: .72; }
+.objective-empty { color: var(--zf-muted); font-size: 12px; line-height: 1.6; }
+
+/* Leaderboard: force all table layers to follow the active global theme. */
+html:not(.zf-light-theme) #ranking .ranking-table-wrap,
+html:not(.zf-light-theme) #ranking .ranking-table,
+html:not(.zf-light-theme) #ranking .ranking-table tbody,
+html:not(.zf-light-theme) #ranking .ranking-table td {
+  background: #0C1B21 !important; color: #DDE5E2 !important; border-color: #315362 !important;
+}
+html:not(.zf-light-theme) #ranking .ranking-table th,
+html:not(.zf-light-theme) #ranking .table-note {
+  background: #10242C !important; color: #AABBC0 !important; border-color: #315362 !important;
+}
+html.zf-light-theme #ranking .ranking-table-wrap,
+html.zf-light-theme #ranking .ranking-table,
+html.zf-light-theme #ranking .ranking-table tbody,
+html.zf-light-theme #ranking .ranking-table td {
+  background: #E8DECE !important; color: #49392D !important; border-color: #B8A68D !important;
+}
+html.zf-light-theme #ranking .ranking-table th,
+html.zf-light-theme #ranking .table-note {
+  background: #E5D9C5 !important; color: #6B5C4A !important; border-color: #B8A68D !important;
+}
+html.zf-light-theme #ranking .ranking-table tbody tr:hover { background: #F0E8DA !important; }
+html.zf-light-theme #ranking .ranking-table tbody tr:hover td { background: #F0E8DA !important; }
+
+/* Archive right column now has both progress figures and a directory note. */
+.archive-hero { align-items: stretch; }
+.archive-hero > div:first-child { flex: 1 1 48%; min-width: 0; }
+.archive-hero-side { flex: 0 1 43%; min-width: 300px; display: grid; align-content: end; gap: 18px; }
+.archive-stats { justify-content: space-between; gap: 16px; }
+.archive-side-note { padding: 18px 20px; border: 1px solid var(--zf-border); background: var(--zf-surface); display: grid; gap: 9px; }
+.archive-side-kicker,.archive-side-foot { color: var(--zf-accent); font: 9px 'DM Mono','Courier New',monospace; letter-spacing: .12em; }
+.archive-side-note strong { color: var(--zf-text); font: 600 15px 'Playfair Display',Georgia,serif; letter-spacing: .01em; }
+.archive-side-note p { margin: 0; color: var(--zf-muted); font-size: 11px; line-height: 1.7; text-align: justify; }
+.archive-side-foot { padding-top: 7px; border-top: 1px solid var(--zf-border); }
+html.zf-light-theme .archive-side-note { background: #E8DECE !important; border-color: #B8A68D !important; }
+@media (max-width: 900px) {
+  .archive-hero { flex-direction: column; }
+  .archive-hero-side { width: 100%; min-width: 0; }
+}
+@media (max-width: 600px) {
+  .primary-task-row { grid-template-columns: 1fr !important; gap: 4px; }
+  .archive-side-note { padding: 15px; }
+}
+
+
+/* v1.4.16 — typography, music isolation and refined controls */
+.main-nav .nav-link { font-family:'Playfair Display',Georgia,serif !important; font-weight:600; letter-spacing:.015em; }
+.archive-hero h1, .archive-hero h1 span { font-family:'Playfair Display',Georgia,serif !important; }
+.archive-hero .eyebrow, #hero-eyebrow { font-family:'Be Vietnam Pro',Arial,sans-serif !important; font-weight:600; letter-spacing:.09em; }
+.zf-music-player { border-radius:16px; }
+.zf-music-player button { border-radius:10px; }
+.zf-settings-panel, .zf-setting, .zf-settings-actions button { border-radius:14px; }
+#zf-back-to-top {
+  display:grid; place-items:center; width:52px; height:52px; padding:0;
+  border:1px solid rgba(194,173,125,.8); border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#294b57 0,#142b35 65%,#0b1920 100%);
+  color:#eadbb9; font-size:0; box-shadow:0 9px 28px rgba(0,0,0,.38), inset 0 0 0 4px rgba(194,173,125,.10);
+}
+#zf-back-to-top::before { content:''; position:absolute; inset:5px; border:1px solid rgba(194,173,125,.34); border-radius:50%; }
+#zf-back-to-top::after { content:'⌃'; position:relative; top:2px; font:600 26px/1 'Be Vietnam Pro',Arial,sans-serif; color:inherit; }
+#zf-back-to-top:hover { transform:translateY(-3px) rotate(0deg); border-color:#e0c58c; background:radial-gradient(circle at 35% 28%,#365b67 0,#1a3945 70%,#10232b 100%); box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 0 4px rgba(194,173,125,.10),inset 0 0 0 4px rgba(194,173,125,.14); }
+html.zf-light-theme #zf-back-to-top { background:radial-gradient(circle at 35% 28%,#987a58 0,#74583f 68%,#5c4432 100%); color:#fff3df; border-color:#b8a68d; box-shadow:0 8px 24px rgba(75,57,38,.2),inset 0 0 0 4px rgba(255,245,225,.15); }
+html.zf-light-theme #zf-back-to-top::before { border-color:rgba(255,243,220,.45); }
+.profile-avatar { border:2px solid #c2ad7d !important; background:linear-gradient(145deg,#294b50,#142b35) !important; box-shadow:0 0 0 3px rgba(194,173,125,.12),0 5px 14px rgba(0,0,0,.22); }
+.profile-avatar img { object-fit:cover; object-position:center 35%; }
+html.zf-light-theme .profile-avatar { background:linear-gradient(145deg,#d9c7a9,#a88d68) !important; border-color:#8a6338 !important; box-shadow:0 0 0 3px rgba(138,99,56,.12),0 5px 14px rgba(75,57,38,.12); }
+@media(max-width:560px){#zf-back-to-top{width:46px;height:46px}}
+
+/* v1.4.17 — softer scroll control and consistent settings placement */
+#settings-button.icon-button { flex:0 0 42px; width:42px; height:42px; display:grid; place-items:center; border-radius:13px; border:1px solid rgba(194,173,125,.58); background:linear-gradient(145deg,#294b57,#142b35); color:#eadbb9; box-shadow:0 5px 16px rgba(0,0,0,.18),inset 0 1px 3px rgba(255,255,255,.10); }
+#settings-button.icon-button:hover { transform:translateY(-1px); border-color:#ddc99e; }
+html.zf-light-theme #settings-button.icon-button { background:linear-gradient(145deg,#987a58,#74583f); color:#fff3df; border-color:#b8a68d; }
+html.zf-light-theme #zf-back-to-top { background:radial-gradient(circle at 32% 24%,#b69a75 0,#987a58 45%,#74583f 100%); color:#fff5e6; border-color:#b8a68d; box-shadow:0 7px 22px rgba(75,57,38,.18),inset 0 1px 5px rgba(255,255,255,.25),inset 0 -5px 12px rgba(75,57,38,.10); }
+html.zf-light-theme #zf-back-to-top::before { border-color:rgba(255,245,225,.38); }

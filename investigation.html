@@ -1,0 +1,959 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script>(function(){try{var s=JSON.parse(localStorage.getItem("zeroFile.settings")||"{}");if(s.theme==="light"){document.documentElement.classList.add("zf-light-theme");document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    <link rel="icon" type="image/png" sizes="256x256" href="assets/images/logo.png">
+<meta name="description" content="THE ZERO FILE - Investigation System">
+
+    <title>Investigation | THE ZERO FILE</title>
+
+    <link rel="stylesheet" href="css/investigation.css">
+    <link rel="stylesheet" href="css/shared-ui.css">
+
+<link rel="stylesheet" href="css/case-effects.css">
+</head>
+
+<body>
+
+<div class="investigation-app">
+
+    <!-- =========================================
+         TOP BAR
+    ========================================== -->
+
+    <header class="topbar">
+
+        <a href="index.html" class="brand">
+            <img class="brand-symbol brand-logo-image" src="assets/images/logo.png" alt="">
+            <span class="brand-name">THE ZERO FILE</span>
+            <span class="brand-divider"></span>
+            <span class="brand-subtitle">INVESTIGATION SYSTEM</span>
+        </a>
+
+        <div class="topbar-right">
+
+            <div class="investigator-profile">
+                <div class="profile-avatar" id="investigation-profile-avatar" aria-label="Investigator avatar">
+                    <img id="investigation-avatar-image" alt="" hidden>
+                    <span id="investigation-avatar-letter">I</span>
+                </div>
+
+                <div class="profile-info">
+                    <span id="investigation-profile-name">Investigator</span>
+                    <small id="investigator-id">#TF-2026-001</small>
+                </div>
+            </div>
+
+            <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">VI / EN</button>
+            <button class="icon-button" id="settings-button" aria-label="Settings">⚙</button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         MAIN LAYOUT
+    ========================================== -->
+
+    <div class="workspace">
+
+        <!-- LEFT SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <nav class="sidebar-nav">
+
+                <button class="nav-item active" data-section="overview">
+                    <span class="nav-icon">▣</span>
+                    <span>Case Overview</span>
+                </button>
+
+                <button class="nav-item" data-section="documents">
+                    <span class="nav-icon">▤</span>
+                    <span>Documents</span>
+                </button>
+
+                <button class="nav-item" data-section="characters">
+                    <span class="nav-icon">♟</span>
+                    <span>Characters</span>
+                </button>
+
+                <button class="nav-item" data-section="evidence">
+                    <span class="nav-icon">◆</span>
+                    <span>Evidence</span>
+                </button>
+
+                <button class="nav-item" data-section="timeline">
+                    <span class="nav-icon">☷</span>
+                    <span>Timeline</span>
+                </button>
+
+                <button class="nav-item" data-section="quiz">
+                    <span class="nav-icon">☑</span>
+                    <span>Investigation Quiz</span>
+                </button>
+
+                <button class="nav-item" data-section="culprit">
+                    <span class="nav-icon">⚖</span>
+                    <span>Culprit Selection</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-quote">
+                <span>TRUTH</span>
+                <span>LIES IN</span>
+                <span>THE DETAILS</span>
+                <div class="quote-line"></div>
+            </div>
+
+        </aside>
+
+
+        <!-- =========================================
+             MAIN CONTENT
+        ========================================== -->
+
+        <main class="main-content">
+
+            <!-- CASE HEADER -->
+
+            <section class="case-header">
+
+                <div class="case-heading">
+
+                    <span class="case-number" id="case-number">
+                        CASE #001
+                    </span>
+
+                    <h1 id="case-title">
+                        THE SILENT ARCHIVE
+                    </h1>
+
+                    <p id="case-subtitle">
+                        An investigation begins with a mystery waiting to be uncovered.
+                    </p>
+
+                </div>
+
+                <div class="case-status">
+
+                    <span class="status-indicator"></span>
+
+                    <div>
+                        <strong id="case-status">IN PROGRESS</strong>
+
+                        <small>
+                            Last Updated:
+                            <span id="last-updated">Nov 27, 2026 · 21:45</span>
+                        </small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 DOCUMENTS WORKSPACE
+            ====================================== -->
+
+            <section class="documents-view" id="documents-view" hidden>
+
+                <div class="documents-heading">
+
+                    <div>
+                        <span class="case-number">ARCHIVE // DOCUMENTS</span>
+
+                        <h2 id="documents-heading-title">
+                            DOCUMENT ARCHIVE
+                        </h2>
+
+                        <p id="documents-heading-subtitle">
+                            Review official records and collected information.
+                        </p>
+                    </div>
+
+                    <span class="documents-count" id="documents-count">
+                        0 FILES
+                    </span>
+
+                </div>
+
+
+                <div class="documents-layout">
+
+                    <!-- DOCUMENT LIST -->
+
+                    <div class="panel document-list-panel">
+
+                        <div class="panel-heading">
+                            <span class="heading-mark"></span>
+                            <h2 id="document-list-title">AVAILABLE FILES</h2>
+                        </div>
+
+                        <div class="document-list" id="document-list"></div>
+
+                    </div>
+
+
+                    <!-- DOCUMENT READER -->
+
+                    <div class="panel document-reader">
+
+                        <div class="document-reader-top">
+                            <span id="document-code">NO DOCUMENT SELECTED</span>
+                            <span id="document-access">ARCHIVE</span>
+                        </div>
+
+                        <div class="document-paper" id="document-paper">
+
+                            <div class="document-empty">
+
+                                <span>▤</span>
+
+                                <h3 id="document-empty-title">
+                                    Select a document
+                                </h3>
+
+                                <p id="document-empty-description">
+                                    Choose a file from the archive to begin reading.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="document-reader-footer">
+
+                            <span id="document-date"></span>
+
+                            <button
+                                class="important-button"
+                                id="mark-important"
+                                type="button"
+                                disabled
+                            >
+                                ☆
+                                <span id="important-button-text">
+                                    MARK IMPORTANT
+                                </span>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DOCUMENT INFORMATION -->
+
+                    <div class="panel document-info-panel">
+
+                        <div class="panel-heading">
+                            <span class="heading-mark"></span>
+                            <h2 id="document-info-title">FILE INFORMATION</h2>
+                        </div>
+
+                        <div class="document-info-content">
+
+                            <div>
+                                <span id="info-title-label">TITLE</span>
+                                <strong id="info-title">—</strong>
+                            </div>
+
+                            <div>
+                                <span id="info-category-label">CATEGORY</span>
+                                <strong id="info-category">—</strong>
+                            </div>
+
+                            <div>
+                                <span id="info-date-label">DATE RECEIVED</span>
+                                <strong id="info-date">—</strong>
+                            </div>
+
+                            <div>
+                                <span id="info-access-label">ACCESS LEVEL</span>
+                                <strong id="info-access">—</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="document-info-note" id="document-info-note">
+                            Select a file to view its classification.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 OVERVIEW + MAP
+            ====================================== -->
+
+            <section class="overview-grid">
+
+                <!-- CASE INFORMATION -->
+
+                <div class="panel case-overview-panel">
+
+                    <div class="panel-heading">
+                        <span class="heading-mark"></span>
+                        <h2>CASE OVERVIEW</h2>
+                    </div>
+
+                    <div class="case-information">
+
+                        <div class="case-cover" id="case-cover">
+
+                            <div class="cover-placeholder">
+                                <span>CASE</span>
+                                <strong>001</strong>
+                                <small>CLASSIFIED FILE</small>
+                            </div>
+
+                        </div>
+
+                        <div class="case-details">
+
+                            <div class="detail-row">
+                                <span>Location:</span>
+                                <strong id="case-location">Unknown</strong>
+                            </div>
+
+                            <div class="detail-row">
+                                <span>Date:</span>
+                                <strong id="case-date">Unknown</strong>
+                            </div>
+
+                            <div class="detail-row">
+                                <span>Subject:</span>
+                                <strong id="case-victim">Unknown</strong>
+                            </div>
+
+                            <div class="detail-row">
+                                <span>Case Type:</span>
+                                <strong id="case-type">Unclassified</strong>
+                            </div>
+
+                            <div class="detail-row primary-task-row">
+                                <span>Primary Task:</span>
+                                <strong id="case-task">
+                                    Examine the available information.
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CASE MAP -->
+
+                <div class="panel map-panel">
+
+                    <div class="panel-heading map-heading">
+
+                        <div class="heading-title">
+                            <span class="heading-mark"></span>
+                            <h2>CASE MAP</h2>
+                        </div>
+
+                        <button class="small-button" id="expand-map">
+                            View Larger ↗
+                        </button>
+
+                    </div>
+
+
+                    <div class="map-container" id="case-map">
+
+                        <svg
+                            class="map-art"
+                            viewBox="0 0 600 420"
+                            preserveAspectRatio="xMidYMid meet"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+
+                            <defs>
+                                <linearGradient id="satellite-ground" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#303a31"/><stop offset=".48" stop-color="#202b27"/><stop offset="1" stop-color="#111b1a"/></linearGradient>
+                                <pattern id="urban-texture" width="54" height="46" patternUnits="userSpaceOnUse">
+                                    <rect x="3" y="4" width="17" height="12" fill="#59604d" opacity=".55"/><rect x="25" y="5" width="24" height="15" fill="#454e43" opacity=".7"/>
+                                    <rect x="7" y="25" width="19" height="16" fill="#68705a" opacity=".42"/><rect x="32" y="27" width="16" height="12" fill="#3d4940" opacity=".8"/>
+                                    <path d="M0 22H54M23 0V46" stroke="#899078" stroke-width="1" opacity=".16"/>
+                                </pattern>
+                                <filter id="satellite-grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="9"/><feColorMatrix values=".35 0 0 0 .1 .35 0 0 0 .12 .35 0 0 0 .1 0 0 0 .18 0"/></filter>
+                            </defs>
+                            <rect width="600" height="420" fill="url(#satellite-ground)"/>
+                            <rect width="600" height="420" fill="url(#urban-texture)" opacity=".82"/>
+                            <path d="M0 0H600V420H0Z" fill="#07100f" opacity=".24"/>
+                            <path d="M0 0L600 420M600 0L0 420" stroke="#a0a080" stroke-width=".6" opacity=".08"/>
+
+                            <!-- RIVER -->
+
+                            <path
+                                d="M180 -20 C230 80 190 130 270 190 C340 250 300 320 390 450"
+                                fill="none"
+                                stroke="#182d31"
+                                stroke-width="105"
+                            />
+
+                            <path
+                                d="M180 -20 C230 80 190 130 270 190 C340 250 300 320 390 450"
+                                fill="none"
+                                stroke="#65766a"
+                                stroke-width="2"
+                            />
+
+
+                            <!-- STREETS -->
+
+                            <g
+                                fill="none"
+                                stroke="#526064"
+                                stroke-width="2"
+                                opacity="0.65"
+                            >
+
+                                <path d="M0 45 L600 80"/>
+                                <path d="M0 100 L600 125"/>
+                                <path d="M0 170 L600 180"/>
+                                <path d="M0 245 L600 250"/>
+                                <path d="M0 320 L600 310"/>
+                                <path d="M0 385 L600 370"/>
+
+                                <path d="M60 0 L80 420"/>
+                                <path d="M145 0 L160 420"/>
+                                <path d="M260 0 L280 420"/>
+                                <path d="M380 0 L400 420"/>
+                                <path d="M480 0 L490 420"/>
+                                <path d="M560 0 L550 420"/>
+
+                            </g>
+
+
+                            <!-- SECONDARY STREETS -->
+
+                            <g
+                                fill="none"
+                                stroke="#c0b998"
+                                stroke-width="1.2"
+                            >
+
+                                <path d="M0 20 L600 400"/>
+                                <path d="M0 350 L600 40"/>
+                                <path d="M30 0 L350 420"/>
+                                <path d="M520 0 L180 420"/>
+
+                            </g>
+
+
+                            <!-- INVESTIGATION ROUTE -->
+
+                            <path
+                                d="M100 280 L230 220 L360 260 L490 145"
+                                fill="none"
+                                stroke="#d2d5d2"
+                                stroke-width="2"
+                                stroke-dasharray="7 8"
+                                opacity="0.8"
+                            />
+
+
+                            <!-- MAP MARKERS -->
+
+                            <g fill="#d5d9d6">
+                                <circle cx="115" cy="110" r="9"/>
+                                <circle cx="450" cy="320" r="9"/>
+                                <circle cx="500" cy="100" r="9"/>
+                            </g>
+
+                            <g fill="#172326">
+                                <circle cx="115" cy="110" r="4"/>
+                                <circle cx="450" cy="320" r="4"/>
+                                <circle cx="500" cy="100" r="4"/>
+                            </g>
+
+
+                            <!-- MAIN LOCATION -->
+
+                            <circle
+                                cx="360"
+                                cy="210"
+                                r="22"
+                                fill="none"
+                                stroke="#c52f39"
+                                stroke-width="3"
+                            />
+
+                            <circle
+                                cx="360"
+                                cy="210"
+                                r="9"
+                                fill="#c52f39"
+                            />
+
+                            <path
+                                d="M360 174 V246 M324 210 H396"
+                                stroke="#c52f39"
+                                stroke-width="2"
+                            />
+
+
+                            <!-- NORTH INDICATOR -->
+
+                            <text
+                                x="550"
+                                y="35"
+                                fill="#d5d9d6"
+                                font-size="16"
+                                font-family="Roboto"
+                            >
+                                N
+                            </text>
+
+                            <path
+                                d="M550 45 L542 65 L550 60 L558 65 Z"
+                                fill="#d5d9d6"
+                            />
+
+                        </svg>
+
+
+                        <div class="map-location-label" id="map-location-label">
+                            <strong>INVESTIGATION POINT</strong>
+                            <small>Primary location</small>
+                        </div>
+
+                        <div class="map-coordinates">
+                            MAP DATA // CLASSIFIED
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 LOWER CONTENT
+            ====================================== -->
+
+            <section class="lower-grid">
+
+                <!-- OBJECTIVES -->
+
+                <div class="panel objectives-panel">
+
+                    <div class="panel-heading">
+                        <span class="heading-mark"></span>
+                        <h2>KEY OBJECTIVES</h2>
+                    </div>
+
+                    <div class="objective-list" id="objective-list">
+
+                        <label class="objective-item">
+                            <input type="checkbox">
+                            <span class="custom-check"></span>
+                            <span>Examine the investigation area.</span>
+                        </label>
+
+                        <label class="objective-item">
+                            <input type="checkbox">
+                            <span class="custom-check"></span>
+                            <span>Review the available documents.</span>
+                        </label>
+
+                        <label class="objective-item">
+                            <input type="checkbox">
+                            <span class="custom-check"></span>
+                            <span>Analyze the collected evidence.</span>
+                        </label>
+
+                        <label class="objective-item">
+                            <input type="checkbox">
+                            <span class="custom-check"></span>
+                            <span>Build a possible explanation.</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RELATED FILES -->
+
+                <div class="panel related-files-panel">
+
+                    <div class="panel-heading">
+                        <span class="heading-mark"></span>
+                        <h2>RELATED FILES</h2>
+                    </div>
+
+                    <div class="related-files" id="related-files">
+
+                        <button class="file-card" data-file="case-file">
+                            <span class="file-icon folder-icon">▰</span>
+                            <span>Case File</span>
+                            <small>#001</small>
+                        </button>
+
+                        <button class="file-card" data-file="photos">
+                            <span class="file-icon image-icon">▧</span>
+                            <span>Investigation</span>
+                            <small>Photos</small>
+                        </button>
+
+                        <button class="file-card" data-file="documents">
+                            <span class="file-icon document-icon">▤</span>
+                            <span>Case Documents</span>
+                            <small>Available</small>
+                        </button>
+
+                        <button class="file-card locked" data-file="restricted">
+                            <span class="file-icon lock-icon">🔒</span>
+                            <span>Restricted</span>
+                            <small>Access Denied</small>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 EVIDENCE ARCHIVE
+            ====================================== -->
+
+            <section class="evidence-view" id="evidence-view" hidden>
+
+                <div class="evidence-heading">
+
+                    <div>
+                        <span class="evidence-eyebrow">
+                            INVESTIGATION SYSTEM / EVIDENCE
+                        </span>
+
+                        <h2 id="evidence-heading-title">
+                            KHO LƯU TRỮ CHỨNG CỨ
+                        </h2>
+
+                        <p id="evidence-heading-subtitle">
+                            Quản lý và phân tích những chứng cứ đã thu thập.
+                        </p>
+                    </div>
+
+                    <div class="evidence-counter">
+                        <span id="evidence-count">00 EVIDENCE</span>
+                    </div>
+
+                </div>
+
+
+                <div class="evidence-layout">
+
+                    <!-- EVIDENCE LIST -->
+
+                    <aside class="evidence-list-panel">
+
+                        <div class="evidence-panel-heading">
+                            <h3>DANH SÁCH CHỨNG CỨ</h3>
+                        </div>
+
+                        <div id="evidence-list"></div>
+
+                    </aside>
+
+
+                    <!-- EVIDENCE DETAILS -->
+
+                    <section class="evidence-detail-panel">
+
+                        <div id="evidence-empty" class="evidence-empty">
+
+                            <span>◈</span>
+
+                            <h3>CHƯA CHỌN CHỨNG CỨ</h3>
+
+                            <p>
+                                Chọn một chứng cứ để xem thông tin chi tiết.
+                            </p>
+
+                        </div>
+
+
+                        <div id="evidence-details" hidden>
+
+                            <div class="evidence-detail-top">
+                                <span id="evidence-code">EV-001</span>
+                                <span id="evidence-status">COLLECTED</span>
+                            </div>
+
+                            <h2 id="evidence-title"></h2>
+
+                            <div class="evidence-divider"></div>
+
+
+                            <div class="evidence-information">
+
+                                <div>
+                                    <span>CLASSIFICATION</span>
+                                    <strong id="evidence-category"></strong>
+                                </div>
+
+                                <div>
+                                    <span>LOCATION</span>
+                                    <strong id="evidence-location"></strong>
+                                </div>
+
+                                <div>
+                                    <span>DATE COLLECTED</span>
+                                    <strong id="evidence-date"></strong>
+                                </div>
+
+                            </div>
+
+
+                            <div class="evidence-description-panel">
+
+                                <span>DESCRIPTION / DETAILS</span>
+
+                                <p id="evidence-description"></p>
+
+                            </div>
+
+
+                            <button
+                                type="button"
+                                id="evidence-important"
+                                class="evidence-important-button"
+                            >
+                                MARK AS IMPORTANT
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- =========================================
+             RIGHT SIDEBAR
+        ========================================== -->
+
+        <aside class="right-sidebar">
+
+
+            <!-- PROGRESS -->
+
+            <section class="panel progress-panel">
+
+                <div class="panel-heading">
+                    <span class="heading-mark"></span>
+                    <h2>INVESTIGATION PROGRESS</h2>
+                </div>
+
+                <div class="progress-content">
+
+                    <div
+                        class="progress-circle"
+                        id="progress-circle"
+                        style="--progress: 0%"
+                    >
+
+                        <div class="progress-inner">
+                            <strong id="progress-percent">0%</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-steps">
+
+                        <div class="progress-step completed" data-progress-step="overview">
+                            <span class="step-indicator">✓</span>
+                            <span>Overview</span>
+                        </div>
+
+                        <div class="progress-step" data-progress-step="documents">
+                            <span class="step-indicator"></span>
+                            <span>Documents</span>
+                        </div>
+
+                        <div class="progress-step" data-progress-step="evidence">
+                            <span class="step-indicator"></span>
+                            <span>Evidence</span>
+                        </div>
+
+                        <div class="progress-step" data-progress-step="timeline">
+                            <span class="step-indicator"></span>
+                            <span>Timeline</span>
+                        </div>
+
+                        <div class="progress-step" data-progress-step="quiz">
+                            <span class="step-indicator"></span>
+                            <span>Quiz</span>
+                        </div>
+
+                        <div class="progress-step" data-progress-step="culprit">
+                            <span class="step-indicator"></span>
+                            <span>Conclusion</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+        </aside>
+
+    </div>
+
+
+    <!-- =========================================
+         BOTTOM BAR
+    ========================================== -->
+
+    <footer class="bottom-bar">
+
+        <div class="sound-wave">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
+
+        <audio id="background-music" src="assets/audio/Moonlight_Sonata.ogg" loop preload="auto"></audio>
+
+        <div class="footer-case-info">
+            <span id="footer-case-number">Case #001</span>
+            <span class="footer-separator">·</span>
+            <span id="footer-case-title">THE SILENT ARCHIVE</span>
+        </div>
+
+        <button type="button" class="continue-button" id="continue-investigation">
+            CONTINUE INVESTIGATION
+            <span>→</span>
+        </button>
+
+    </footer>
+
+</div>
+
+
+<!-- =========================================
+     MAP EXPANSION MODAL
+========================================== -->
+
+<div class="modal-overlay" id="map-modal">
+
+    <div class="map-modal-content">
+
+        <div class="modal-header">
+            <h2>INVESTIGATION MAP</h2>
+
+            <button id="close-map" aria-label="Close map">
+                ×
+            </button>
+        </div>
+
+        <div class="map-toolbar" aria-label="Map controls">
+            <button type="button" id="map-zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="map-zoom-reset" aria-label="Reset map">100%</button>
+            <button type="button" id="map-zoom-in" aria-label="Zoom in">+</button>
+            <span id="map-help">Kéo để di chuyển · Cuộn để phóng to/thu nhỏ</span>
+        </div>
+        <div class="expanded-map" id="expanded-map" tabindex="0" aria-label="Interactive investigation map"></div>
+        <div class="map-insight-panel" id="map-insight-panel" aria-live="polite"></div>
+
+        <div class="map-modal-footer">
+            MAP DATA // THE ZERO FILE
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================== -->
+
+<script src="js/investigation.js"></script>
+<script>
+(function () {
+    "use strict";
+    const PROFILE_KEY = "zeroFile.investigator.profile";
+    const LEGACY_NAME_KEY = "zeroFile.investigator";
+    const avatar = document.getElementById("investigation-profile-avatar");
+    const image = document.getElementById("investigation-avatar-image");
+    const letter = document.getElementById("investigation-avatar-letter");
+    const nameNode = document.getElementById("investigation-profile-name");
+    const idNode = document.getElementById("investigator-id");
+
+    function renderInvestigatorProfile() {
+        let profile = {};
+        try { profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}"); }
+        catch (error) { console.warn("Could not read investigator profile", error); }
+
+        const name = String(profile.name || localStorage.getItem(LEGACY_NAME_KEY) || "Investigator").trim() || "Investigator";
+        const initial = Array.from(name)[0]?.toLocaleUpperCase() || "I";
+        if (nameNode) nameNode.textContent = name;
+        if (idNode && profile.playerId) idNode.textContent = "PLAYER ID: " + profile.playerId;
+        if (letter) { letter.textContent = initial; letter.hidden = false; }
+
+        let source = profile.avatarData || "";
+        if (!source && profile.avatar && profile.avatar !== "none" && profile.avatar !== "custom") {
+            const avatarValue = String(profile.avatar);
+            source = /^(data:|https?:|\/|assets\/)/i.test(avatarValue)
+                ? avatarValue
+                : "assets/avatars/" + encodeURIComponent(avatarValue.replace(/\.png$/i, "")) + ".png";
+        }
+        if (source && image) {
+            image.onload = function () { image.hidden = false; if (letter) letter.hidden = true; };
+            image.onerror = function () { image.hidden = true; if (letter) letter.hidden = false; };
+            image.src = source;
+        } else if (image) {
+            image.removeAttribute("src");
+            image.hidden = true;
+        }
+        if (avatar) avatar.title = name;
+    }
+
+    renderInvestigatorProfile();
+    window.addEventListener("storage", function (event) {
+        if (event.key === PROFILE_KEY || event.key === LEGACY_NAME_KEY) renderInvestigatorProfile();
+    });
+    window.addEventListener("pageshow", renderInvestigatorProfile);
+})();
+</script>
+<script src="js/storage-system.js"></script>
+<script src="js/api-config.js"></script>
+<script src="js/api-client.js"></script>
+<script src="js/audio-controls.js"></script>
+<script src="js/site-enhancements.js"></script>
+<script src="js/case-effects.js"></script>
+</body>
+</html>

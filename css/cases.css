@@ -1,0 +1,203 @@
+:root{color-scheme:dark;--bg:#0b1113;--panel:#131e21;--line:rgba(200,167,122,.22);--gold:#c8a77a;--text:#e8e1d2;--muted:#9ba6a3;--red:#c52f39}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#1a292c 0,transparent 38%),var(--bg);color:var(--text);font-family:Arial,sans-serif}.archive-shell{max-width:1180px;margin:auto;padding:0 28px}.archive-topbar{min-height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}.archive-brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--gold);color:var(--gold);font-size:22px}.archive-brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:5px}.top-actions{display:flex;align-items:center;gap:18px}.archive-label,.eyebrow,.chapter-kicker{font:11px monospace;letter-spacing:1.5px;color:var(--gold)}button,.back-link{background:transparent;border:1px solid var(--line);padding:10px 14px;color:var(--text);text-decoration:none;cursor:pointer}.archive-hero{display:flex;justify-content:space-between;align-items:end;gap:30px;padding:76px 0 45px}.archive-hero h1{font-size:clamp(38px,7vw,72px);line-height:.98;margin:15px 0}.archive-hero h1 span{color:var(--gold)}.hero-description,.chapter-description{max-width:620px;color:var(--muted);line-height:1.7}.archive-stats{display:flex;gap:28px}.archive-stats div{display:grid;gap:7px}.archive-stats strong{font-size:30px}.archive-stats span{font:10px monospace;color:var(--muted);letter-spacing:1px}.archive-progress{padding:18px 0 28px}.progress-copy{display:flex;justify-content:space-between;font:11px monospace;color:var(--muted);margin-bottom:10px}.progress-track{height:4px;background:#263235}.progress-track span{display:block;height:100%;background:var(--gold);width:0}.archive-message{padding:15px 18px;border:1px solid var(--line);background:rgba(19,30,33,.8);color:var(--muted);font-size:13px;line-height:1.6}.archive-message.submission-notice{color:var(--text);border-color:var(--gold);margin:18px 0}.chapter-section{padding:35px 0;border-bottom:1px solid var(--line)}.chapter-heading{display:flex;justify-content:space-between;gap:25px;align-items:start;margin-bottom:22px}.chapter-heading h2{margin:8px 0;font-size:27px}.chapter-description{margin:0;max-width:450px;font-size:13px}.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.case-card{padding:22px;background:var(--panel);border:1px solid var(--line);min-height:240px;display:flex;flex-direction:column}.case-card.locked{opacity:.55}.case-card-top{display:flex;justify-content:space-between;font:10px monospace;letter-spacing:1px;color:var(--muted)}.case-state{color:#8fbd9b}.locked-state{color:#d38c8c}.case-card h3{font-size:20px;margin:22px 0 8px}.case-subtitle,.case-description{font-size:13px;line-height:1.55;color:var(--muted)}.case-meta{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0;color:var(--muted);font:10px monospace}.case-action{margin-top:auto;text-align:left;border-color:var(--gold);color:var(--gold);font:11px monospace;letter-spacing:1px}.case-action:disabled{cursor:not-allowed;border-color:var(--line);color:var(--muted)}.connection-note{padding:10px;background:#1a292c;color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:12px}.chapter-empty{padding:25px;color:var(--muted);border:1px dashed var(--line)}.archive-footer{display:flex;justify-content:space-between;padding:35px 0;color:var(--muted);font:10px monospace;letter-spacing:1px}@media(max-width:700px){.archive-shell{padding:0 16px}.archive-topbar,.archive-hero,.chapter-heading{align-items:flex-start;flex-direction:column}.archive-hero{padding:45px 0 28px}.archive-stats{width:100%;justify-content:space-between}.top-actions{flex-wrap:wrap}.archive-footer{gap:15px;flex-direction:column}}
+#archive-mode-banner[hidden]{display:none!important}
+#archive-mode-banner{display:grid;gap:5px;margin:18px 0;border-color:rgba(200,167,122,.55);color:var(--text)}
+#archive-mode-banner strong{font:11px monospace;letter-spacing:1.5px;color:var(--gold)}
+#archive-mode-banner span{font-size:13px;color:var(--muted)}
+
+/* Match the archive heading to the main landing-page display typography. */
+:root{--font-display:'Playfair Display','Times New Roman',serif;--font-body:'Be Vietnam Pro',Arial,sans-serif;}
+body{font-family:var(--font-body);}
+.archive-hero h1{
+  color:var(--text);
+  font-family:var(--font-display);
+  font-size:clamp(42px,5.4vw,74px);
+  font-weight:600;
+  letter-spacing:-.045em;
+  line-height:1.04;
+  margin:25px 0 22px;
+}
+.archive-hero h1 span{
+  color:var(--red);
+  font-size:.67em;
+  letter-spacing:.015em;
+}
+
+/* Readable archive typography */
+body, .archive-shell, .chapter-description, .case-description, .case-subtitle, .connection-note, .chapter-empty { font-family: 'Be Vietnam Pro', Arial, sans-serif; }
+.archive-topbar .back-link, #language-toggle { font-family: 'Playfair Display', Georgia, serif; }
+.case-description, .chapter-description { text-align: justify; line-height: 1.85; letter-spacing: 0; }
+body, button, input, .archive-topbar .back-link, #language-toggle, .case-action { font-family: 'Be Vietnam Pro', Arial, sans-serif; letter-spacing: 0; }
+
+
+/* v1.4.5 — shared light theme for case archive */
+html.zf-light-theme { color-scheme: light; --bg:#eee9df; --panel:#fbf8f1; --line:rgba(38,53,50,.20); --gold:#805d31; --text:#263532; --muted:#596660; --red:#a92f3a; }
+html.zf-light-theme body { background:#eee9df !important; color:#263532 !important; }
+html.zf-light-theme .archive-topbar, html.zf-light-theme .case-card, html.zf-light-theme .archive-message, html.zf-light-theme .chapter-empty { background:#fbf8f1 !important; color:#263532 !important; border-color:#cfc6b7 !important; }
+html.zf-light-theme .archive-brand, html.zf-light-theme .archive-brand strong, html.zf-light-theme .archive-stats strong, html.zf-light-theme .chapter-heading h2, html.zf-light-theme .case-card h3 { color:#263532 !important; }
+html.zf-light-theme .archive-label, html.zf-light-theme .eyebrow, html.zf-light-theme .chapter-kicker, html.zf-light-theme .archive-stats span, html.zf-light-theme .case-card-top, html.zf-light-theme .case-subtitle, html.zf-light-theme .case-description, html.zf-light-theme .case-meta, html.zf-light-theme .hero-description, html.zf-light-theme .chapter-description, html.zf-light-theme .archive-footer { color:#596660 !important; }
+html.zf-light-theme .case-action { color:#805d31 !important; border-color:#b8a17e !important; }
+html.zf-light-theme .connection-note { background:#e4e9e2 !important; color:#46564f !important; border-color:#c8d0c5 !important; }
+html.zf-light-theme .progress-track { background:#d4d0c7 !important; }
+html.zf-light-theme .archive-topbar button, html.zf-light-theme .archive-topbar .back-link { color:#354640 !important; border-color:#c7bdad !important; }
+
+
+/* v1.4.6 — unified soft-paper light theme, accessible contrast */
+html.zf-light-theme {
+  color-scheme: light;
+  --zf-light-bg: #f1eee6;
+  --zf-light-surface: #f8f6f0;
+  --zf-light-surface-alt: #e9e8df;
+  --zf-light-ink: #293833;
+  --zf-light-body: #46564f;
+  --zf-light-muted: #68766f;
+  --zf-light-line: #d5d0c4;
+  --zf-light-accent: #8a6338;
+  --zf-light-red: #a8323c;
+}
+html.zf-light-theme body { background: var(--zf-light-bg) !important; color: var(--zf-light-ink) !important; }
+html.zf-light-theme .hero-copy > .eyebrow,
+html.zf-light-theme .hero-copy .eyebrow,
+html.zf-light-theme .hero-meta span {
+  color: #78694f !important;
+  font-family: 'DM Mono', 'Be Vietnam Pro', monospace !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: .12em !important;
+  line-height: 1.8 !important;
+  text-shadow: none !important;
+}
+html.zf-light-theme .mode-card,
+html.zf-light-theme .featured-case,
+html.zf-light-theme .multiplayer-panel,
+html.zf-light-theme .archive-card,
+html.zf-light-theme .ranking-section {
+  background: var(--zf-light-surface) !important;
+  color: var(--zf-light-ink) !important;
+  border-color: var(--zf-light-line) !important;
+  box-shadow: 0 8px 24px rgba(55,60,49,.045) !important;
+  filter: none !important;
+}
+html.zf-light-theme .mode-card:nth-child(even) { background: #eeeee6 !important; }
+html.zf-light-theme .mode-card h3,
+html.zf-light-theme .featured-case h2,
+html.zf-light-theme .archive-card h2,
+html.zf-light-theme .section-heading h2 { color: var(--zf-light-ink) !important; }
+html.zf-light-theme .mode-card p,
+html.zf-light-theme .featured-case p,
+html.zf-light-theme .multiplayer-panel p,
+html.zf-light-theme .archive-card p,
+html.zf-light-theme .hero-description { color: var(--zf-light-body) !important; }
+html.zf-light-theme .mode-card .text-link,
+html.zf-light-theme .mode-card .mode-icon { color: var(--zf-light-accent) !important; }
+html.zf-light-theme .multiplayer-panel .panel-label { color: #557b83 !important; }
+html.zf-light-theme .multiplayer-panel .button-primary { background: var(--zf-light-red) !important; color: #fffaf4 !important; }
+html.zf-light-theme .multiplayer-panel .button-outline { background: transparent !important; color: #365d63 !important; border-color: #aebfba !important; }
+html.zf-light-theme .topbar,
+html.zf-light-theme .main-nav,
+html.zf-light-theme .profile-menu,
+html.zf-light-theme .dropdown-menu { background: #f8f6f0 !important; color: var(--zf-light-ink) !important; border-color: var(--zf-light-line) !important; }
+html.zf-light-theme .topbar *, html.zf-light-theme .main-nav *, html.zf-light-theme .profile-menu * { color: inherit; }
+html.zf-light-theme .hero-copy h1 { color: #293833 !important; }
+html.zf-light-theme .hero-copy h1 span { color: var(--zf-light-red) !important; }
+
+/* v1.4.7 — consistent archive light mode, including every case card */
+html.zf-light-theme {
+  color-scheme: light;
+  --bg:#efede6; --panel:#f7f5ee; --line:#d4d0c5;
+  --gold:#80623c; --text:#293833; --muted:#65736c; --red:#a8323c;
+}
+html.zf-light-theme body { background:#efede6 !important; color:#293833 !important; }
+html.zf-light-theme .archive-shell { color:#293833 !important; }
+html.zf-light-theme .archive-topbar,
+html.zf-light-theme .case-card,
+html.zf-light-theme .archive-message,
+html.zf-light-theme .chapter-empty {
+  background:#f7f5ee !important; color:#293833 !important;
+  border-color:#d4d0c5 !important; box-shadow:0 5px 18px rgba(55,60,49,.035) !important;
+}
+html.zf-light-theme .archive-topbar a,
+html.zf-light-theme .archive-topbar button,
+html.zf-light-theme .archive-brand,
+html.zf-light-theme .archive-brand strong,
+html.zf-light-theme .archive-stats strong,
+html.zf-light-theme .chapter-heading h2,
+html.zf-light-theme .case-card h3 { color:#293833 !important; }
+html.zf-light-theme .archive-label,
+html.zf-light-theme .eyebrow,
+html.zf-light-theme .chapter-kicker,
+html.zf-light-theme .archive-stats span,
+html.zf-light-theme .case-card-top,
+html.zf-light-theme .case-subtitle,
+html.zf-light-theme .case-description,
+html.zf-light-theme .case-meta,
+html.zf-light-theme .hero-description,
+html.zf-light-theme .chapter-description,
+html.zf-light-theme .archive-footer { color:#59665f !important; }
+html.zf-light-theme .case-action { color:#76572f !important; border-color:#b9a98e !important; }
+html.zf-light-theme .connection-note { background:#e7e9e1 !important; color:#46564f !important; border-color:#d0d4c9 !important; }
+html.zf-light-theme .progress-track { background:#d7d3c9 !important; }
+
+
+/* v1.4.13 — archive header typography alignment */
+.archive-label, #language-toggle { font-family: 'DM Mono', 'Courier New', monospace !important; font-size: 10px; letter-spacing: .10em; }
+.archive-topbar .back-link { font-family: 'Be Vietnam Pro', Arial, sans-serif !important; font-weight: 600; letter-spacing: .01em; }
+.archive-brand strong { font-family: 'Playfair Display', Georgia, serif !important; }
+.archive-brand small { font-family: 'DM Mono', 'Courier New', monospace !important; }
+
+
+/* v1.4.16 — clean archive header and consistent display typography */
+.archive-topbar { justify-content:flex-start; }
+.archive-topbar .top-actions { display:none !important; }
+.archive-brand strong { font-family:'Playfair Display',Georgia,serif !important; }
+.archive-hero h1, .archive-hero h1 span { font-family:'Playfair Display',Georgia,serif !important; font-weight:600; }
+#hero-eyebrow, .archive-hero .eyebrow { font-family:'Be Vietnam Pro',Arial,sans-serif !important; font-weight:600; letter-spacing:.09em; }
+.case-card, .archive-message, .chapter-empty, .archive-side-note, .archive-topbar { border-radius:16px; }
+.case-card { overflow:hidden; }
+
+/* v1.4.18 — layered parchment surfaces for the case archive */
+html.zf-light-theme body {
+  background:
+    radial-gradient(ellipse at 14% 10%, rgba(191,166,125,.22), transparent 35%),
+    radial-gradient(ellipse at 90% 28%, rgba(137,163,150,.16), transparent 34%),
+    linear-gradient(145deg,#e9e4d8 0%,#f3efe6 52%,#e7e3d9 100%) !important;
+  background-attachment:fixed !important;
+}
+html.zf-light-theme .archive-topbar {
+  background:linear-gradient(110deg,#fcfaf4 0%,#eee9df 100%) !important;
+  border-color:#d0c5b4 !important;
+  box-shadow:0 8px 24px rgba(65,55,40,.08),inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+html.zf-light-theme .case-card,
+html.zf-light-theme .archive-message,
+html.zf-light-theme .chapter-empty,
+html.zf-light-theme .archive-side-note {
+  background:linear-gradient(145deg,#fcfaf4 0%,#f2eee4 58%,#eae7dd 100%) !important;
+  border-color:#d1c7b8 !important;
+  box-shadow:0 11px 28px rgba(65,55,40,.075),inset 0 1px 0 rgba(255,255,255,.86) !important;
+}
+html.zf-light-theme .case-card:nth-child(even) {
+  background:linear-gradient(145deg,#f0f1e9 0%,#e7eae2 100%) !important;
+}
+html.zf-light-theme .case-card::before,
+html.zf-light-theme .case-card::after { border-color:rgba(138,99,56,.18) !important; }
+html.zf-light-theme .archive-hero { background:radial-gradient(ellipse at 85% 25%,rgba(191,166,125,.13),transparent 45%); }
+html.zf-light-theme .archive-side-note { background:linear-gradient(130deg,#e5ece5,#f2eee4) !important; }
+html.zf-light-theme .progress-track { background:linear-gradient(90deg,#d8d0c2,#e6e1d6) !important; }
+
+/* Unified archive logo */
+.archive-brand .brand-logo-image { width:46px !important; height:46px !important; flex:0 0 46px; object-fit:cover; border-radius:12px !important; border:1px solid rgba(200,167,122,.72) !important; box-shadow:0 5px 16px rgba(0,0,0,.18); }
+html.zf-light-theme .archive-brand .brand-logo-image { border-color:#b99b70 !important; box-shadow:0 4px 13px rgba(67,54,35,.16); }
+
+
+/* Investigation outcome shown after the culprit selection returns to the archive. */
+.archive-result-panel{margin:18px 0 28px;padding:clamp(20px,3vw,34px);border:1px solid rgba(200,167,122,.38);background:linear-gradient(135deg,rgba(35,47,47,.98),rgba(17,25,27,.98));color:#e8e1d2;box-shadow:0 18px 50px rgba(0,0,0,.18);}
+.archive-result-panel.is-solved{border-left:4px solid #729b78;}
+.archive-result-panel.is-unsolved{border-left:4px solid #b83b43;}
+.archive-result-kicker{margin:0 0 10px;color:#c8a77a;font:11px 'Roboto Mono',monospace;letter-spacing:.16em;}
+.archive-result-panel h2{margin:0 0 14px;font:600 clamp(21px,3vw,30px) 'Playfair Display',Georgia,serif;letter-spacing:.04em;}
+.archive-result-body,.archive-result-detail{max-width:900px;color:#d5dcd7;line-height:1.8;font-size:14px;white-space:pre-line;}
+.archive-result-detail{padding-top:12px;border-top:1px solid rgba(200,167,122,.16);}
+.archive-result-limits{color:#c8bca9;}
+.archive-result-closing{margin:18px 0 0;padding:14px 16px;background:rgba(200,167,122,.08);border:1px solid rgba(200,167,122,.2);color:#e3c9a5;font-size:13px;line-height:1.8;}
+@media(max-width:640px){.archive-result-panel{padding:18px}.archive-result-body,.archive-result-detail{font-size:13px}}
