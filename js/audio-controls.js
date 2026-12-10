@@ -83,9 +83,15 @@
   }
 
   const unlockPlayback = event => {
-    if (toggle && event?.target && toggle.contains(event.target)) return;
-    if (audio.paused && localStorage.getItem(WANTED_KEY) !== "false" && readSettings().sound !== false) tryPlay();
-  };
+  if (toggle && event?.target && toggle.contains(event.target)) return;
+
+  const wantsMusic = localStorage.getItem(WANTED_KEY) !== "false";
+  const soundEnabled = readSettings().sound !== false;
+
+  if (audio.paused && wantsMusic && soundEnabled) {
+    tryPlay();
+  }
+};
   ["pointerdown", "keydown", "touchstart"].forEach(eventName => {
     document.addEventListener(eventName, unlockPlayback, { once: true, passive: true });
   });
@@ -126,8 +132,11 @@
     audio.volume = Math.max(0, Math.min(1, Number(value.volume ?? audio.volume)));
     if (volume) volume.value = String(audio.volume);
     if (toggle) toggle.disabled = !hasAudioFile;
-    if (value.sound === false) audio.pause();
-    else if (localStorage.getItem(WANTED_KEY) !== "false") unlockPlayback();
+    if (value.sound === false) {
+  audio.pause();
+} else if (localStorage.getItem(WANTED_KEY) !== "false") {
+  tryPlay();
+}
   });
   update(!audio.paused);
   if (volumeLabel) volumeLabel.textContent = lang() ? "VOLUME" : "ÂM LƯỢNG";
