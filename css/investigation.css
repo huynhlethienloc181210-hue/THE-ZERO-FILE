@@ -80,7 +80,8 @@ body, button, input, textarea, select, .document-paper, .document-paper-content,
 #map-modal .map-insight-panel{max-height:34vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#58665c #11191a}
 #map-modal .map-reference-groups{padding-bottom:4px}
 #map-modal .map-toolbar{position:sticky;top:0;z-index:3}
-#map-modal .map-art{filter:brightness(.72) contrast(1.16) saturate(.78)}
+#map-modal .map-art{will-change:transform}
+#map-modal .expanded-map:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);pointer-events:none}
 #map-modal .map-interactive-node{cursor:pointer;pointer-events:all}
 #map-modal .map-location-hit{cursor:crosshair}
 @media(max-width:700px){#map-modal{padding:10px}#map-modal .map-modal-content{max-height:calc(100vh - 20px)}#map-modal .expanded-map{height:48vh;min-height:260px}#map-modal .map-insight-panel{max-height:30vh}}
@@ -637,7 +638,12 @@ html.zf-light-theme .evidence-important-button:focus-visible {
 .detail-row span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
 .detail-row strong{font-size:14px;text-align:left;overflow-wrap:anywhere}
 .primary-task-row{grid-column:1/-1}
-.primary-task-row strong{line-height:1.6;text-align:left;text-justify:auto}
+.detail-row strong,.primary-task-row strong{text-align:left!important;text-justify:auto}
+.primary-task-row strong{line-height:1.6}
 .map-container{flex:1;height:auto;min-height:340px}
 .map-art{width:100%;height:100%}
 @media(max-width:700px){.case-details{grid-template-columns:1fr}.map-container{min-height:300px}}
+
+/* Map: extend the ground texture so the artwork fills the whole frame (no empty bands) */
+.map-container{box-shadow:inset 0 0 70px rgba(0,0,0,.5)}
+.map-location-label{top:30%;left:57%}

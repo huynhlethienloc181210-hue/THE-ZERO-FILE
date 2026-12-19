@@ -381,7 +381,7 @@
     });
 
     try {
-      const response = await fetch("./data/cases.json", { cache: "no-store" });
+      const response = await fetch("./data/cases.json", { cache: "default" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       gameData = await response.json();
       if (!Array.isArray(gameData.cases)) throw new Error("Missing cases array");

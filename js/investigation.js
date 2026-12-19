@@ -741,10 +741,10 @@ function renderCase() {
         const placeholder = cover.querySelector(".cover-placeholder");
 
         if (currentCase.image) {
-            // Hiển thị trọn vẹn ảnh bìa: không cắt (contain), không phủ lớp tối.
-            cover.style.backgroundImage = `url("${currentCase.image}")`;
+            cover.style.backgroundImage =
+                `linear-gradient(rgba(17,25,27,.15), rgba(17,25,27,.65)), url("${currentCase.image}")`;
 
-            cover.style.backgroundSize = "contain";
+            cover.style.backgroundSize = "cover";
             cover.style.backgroundPosition = "center";
             cover.style.backgroundRepeat = "no-repeat";
 
@@ -973,7 +973,11 @@ function renderCase() {
 
 
                 if (svg && !$("svg", expandedMap)) {
-                    expandedMap.appendChild(svg.cloneNode(true));
+                    const clone = svg.cloneNode(true);
+                    // Wider window onto the city so the large map is always filled edge to edge.
+                    clone.setAttribute("viewBox", "-450 -140 1500 700");
+                    clone.setAttribute("preserveAspectRatio", "xMidYMid slice");
+                    expandedMap.appendChild(clone);
                 }
 
 
@@ -994,7 +998,7 @@ function renderCase() {
             const people = currentCase?.characters || [];
             const insight = $("#map-insight-panel");
             let scale = 1, x = 0, y = 0, dragging = false, startX = 0, startY = 0;
-            const apply = () => { svg.style.transform = `translate(${x}px, ${y}px) scale(${scale})`; svg.style.transformOrigin = "center center"; };
+            const apply = () => { const mx = (scale - 1) * host.clientWidth / 2, my = (scale - 1) * host.clientHeight / 2; x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y)); svg.style.transform = `translate(${x}px, ${y}px) scale(${scale})`; svg.style.transformOrigin = "center center"; };
             let detailBox = insight;
             if (insight) {
                 insight.innerHTML = "";
@@ -1044,7 +1048,7 @@ function renderCase() {
                 node.addEventListener("click", event => { event.stopPropagation(); show(); });
                 node.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); show(); } });
             });
-            const zoom = amount => { scale = Math.max(.65, Math.min(3, scale + amount)); apply(); const label = $("#map-zoom-reset"); if (label) label.textContent = `${Math.round(scale * 100)}%`; };
+            const zoom = amount => { scale = Math.max(1, Math.min(3, scale + amount)); apply(); const label = $("#map-zoom-reset"); if (label) label.textContent = `${Math.round(scale * 100)}%`; };
             const zoomIn = $("#map-zoom-in"), zoomOut = $("#map-zoom-out"), zoomReset = $("#map-zoom-reset");
             if (zoomIn) zoomIn.onclick = () => zoom(.2);
             if (zoomOut) zoomOut.onclick = () => zoom(-.2);
@@ -1081,9 +1085,13 @@ function renderCase() {
                     dragging = false;
                     host.classList.remove("is-dragging");
                     if (wasClick && event && !event.target.closest("button, .map-interactive-node")) {
-                        const rect = svg.getBoundingClientRect();
-                        const px = Math.max(0, Math.min(600, ((event.clientX - rect.left) / rect.width) * 600));
-                        const py = Math.max(0, Math.min(420, ((event.clientY - rect.top) / rect.height) * 420));
+                        let px = 0, py = 0;
+                        try {
+                            const point = svg.createSVGPoint();
+                            point.x = event.clientX; point.y = event.clientY;
+                            const mapped = point.matrixTransform(svg.getScreenCTM().inverse());
+                            px = mapped.x; py = mapped.y;
+                        } catch (_) {}
                         const title = currentLanguage === "vi" ? "VỊ TRÍ ĐƯỢC CHỌN" : "SELECTED LOCATION";
                         const body = currentLanguage === "vi"
                             ? `Tọa độ bản đồ: X ${Math.round(px)} · Y ${Math.round(py)}\nKhu vực này chưa có hồ sơ hoặc chứng cứ được gắn.`

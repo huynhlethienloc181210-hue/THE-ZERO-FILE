@@ -381,152 +381,130 @@
 
                         <svg
                             class="map-art"
-                            viewBox="0 0 600 420"
-                            preserveAspectRatio="xMidYMid meet"
+                            viewBox="-30 -60 660 560"
+                            preserveAspectRatio="xMidYMid slice"
                             xmlns="http://www.w3.org/2000/svg"
                         >
 
                             <defs>
-                                <linearGradient id="satellite-ground" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#303a31"/><stop offset=".48" stop-color="#202b27"/><stop offset="1" stop-color="#111b1a"/></linearGradient>
-                                <pattern id="urban-texture" width="54" height="46" patternUnits="userSpaceOnUse">
-                                    <rect x="3" y="4" width="17" height="12" fill="#59604d" opacity=".55"/><rect x="25" y="5" width="24" height="15" fill="#454e43" opacity=".7"/>
-                                    <rect x="7" y="25" width="19" height="16" fill="#68705a" opacity=".42"/><rect x="32" y="27" width="16" height="12" fill="#3d4940" opacity=".8"/>
-                                    <path d="M0 22H54M23 0V46" stroke="#899078" stroke-width="1" opacity=".16"/>
-                                </pattern>
-                                <filter id="satellite-grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="9"/><feColorMatrix values=".35 0 0 0 .1 .35 0 0 0 .12 .35 0 0 0 .1 0 0 0 .18 0"/></filter>
+                                <style>
+                                    .map-art .st{font:600 6.4px Roboto,Arial,sans-serif;letter-spacing:2px;fill:#aab5a6;opacity:.85}
+                                    .map-art .poi{font:500 7.4px Roboto,Arial,sans-serif;fill:#e3e8df;paint-order:stroke;stroke:#0a100f;stroke-width:2.4px;stroke-linejoin:round}
+                                    .map-art .wl{font:italic 500 9px Roboto,Arial,sans-serif;letter-spacing:3px;fill:#8fc3c6;opacity:.7}
+                                    .map-art .dl{font:600 11px Roboto,Arial,sans-serif;letter-spacing:4px;fill:#c3ccbd;opacity:.32}
+                                </style>
+                                <pattern id="urban-texture" width="64" height="56" patternUnits="userSpaceOnUse"><rect x="11" y="1" width="9" height="5" fill="#5d5b52"/><rect x="21" y="1" width="10" height="7" fill="#5d5b52"/><rect x="32" y="1" width="7" height="5" fill="#55524a"/><rect x="44" y="1" width="10" height="7" fill="#3b4a57"/><rect x="55" y="1" width="9" height="7" fill="#3f4a45"/><rect x="1" y="10" width="10" height="5" fill="#5a4a3f"/><rect x="11" y="10" width="7" height="8" fill="#38413d"/><rect x="23" y="10" width="9" height="6" fill="#4f5650"/><rect x="35" y="10" width="7" height="8" fill="#3f4a45"/><rect x="36" y="11" width="4" height="5" fill="#7c7a6c" opacity=".35"/><rect x="45" y="10" width="11" height="8" fill="#464a40"/><rect x="1" y="19" width="6" height="7" fill="#5a4a3f"/><rect x="24" y="19" width="7" height="7" fill="#38413d"/><rect x="35" y="19" width="8" height="7" fill="#4a4b43"/><rect x="45" y="19" width="6" height="7" fill="#5d5b52"/><rect x="58" y="19" width="7" height="7" fill="#4a4b43"/><rect x="1" y="30" width="11" height="5" fill="#464a40"/><rect x="13" y="30" width="8" height="8" fill="#3b4a57"/><rect x="14" y="31" width="5" height="5" fill="#7c7a6c" opacity=".35"/><rect x="24" y="30" width="11" height="5" fill="#464a40"/><rect x="35" y="30" width="7" height="6" fill="#3f4a45"/><rect x="58" y="30" width="6" height="8" fill="#4a4b43"/><rect x="1" y="40" width="7" height="8" fill="#3f4a45"/><rect x="12" y="40" width="11" height="5" fill="#55524a"/><rect x="23" y="40" width="7" height="7" fill="#3b4a57"/><rect x="34" y="40" width="10" height="7" fill="#5a4a3f"/><rect x="46" y="40" width="8" height="8" fill="#464a40"/><rect x="47" y="41" width="5" height="5" fill="#7c7a6c" opacity=".35"/><rect x="56" y="40" width="11" height="6" fill="#5d5b52"/><rect x="1" y="49" width="7" height="7" fill="#3b4a57"/><rect x="22" y="49" width="9" height="6" fill="#4a4b43"/><rect x="34" y="49" width="11" height="5" fill="#464a40"/><rect x="46" y="49" width="9" height="5" fill="#5d5b52"/><rect x="58" y="49" width="9" height="6" fill="#4f5650"/></pattern>
+                                <pattern id="solar" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#33485a"/><path d="M0 0H6M0 3H6" stroke="#4c6a82" stroke-width=".8"/></pattern>
+                                <pattern id="industrial" width="96" height="70" patternUnits="userSpaceOnUse"><rect width="96" height="70" fill="#2a312e"/><rect x="3" y="3" width="52" height="26" fill="#585d56"/><rect x="60" y="3" width="32" height="26" fill="#4a504b"/><rect x="63" y="6" width="26" height="20" fill="url(#solar)"/><rect x="3" y="34" width="30" height="32" fill="#565b55"/><rect x="38" y="34" width="54" height="32" fill="#585d56"/></pattern>
+                                <pattern id="resort" width="72" height="58" patternUnits="userSpaceOnUse"><rect width="72" height="58" fill="#243029"/><rect x="3" y="4" width="24" height="16" fill="#6e726a"/><rect x="32" y="6" width="28" height="14" fill="#5f655d"/><rect x="4" y="28" width="18" height="20" fill="#747870"/><rect x="28" y="26" width="16" height="12" fill="#2b5e75"/><rect x="48" y="30" width="20" height="18" fill="#686d63"/><rect x="30" y="44" width="24" height="10" fill="#4a6b4f"/></pattern>
+                                <pattern id="trees" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="2.2" fill="#2f6a43" opacity=".8"/><circle cx="7" cy="7" r="1.8" fill="#26563a" opacity=".85"/></pattern>
+                                <linearGradient id="sea-grad" gradientUnits="userSpaceOnUse" x1="500" y1="0" x2="1110" y2="0"><stop offset="0" stop-color="#1f6f73"/><stop offset=".22" stop-color="#125158"/><stop offset=".6" stop-color="#0a3340"/><stop offset="1" stop-color="#071f2c"/></linearGradient>
+                                <clipPath id="sea-clip"><path d="M740.0 -1000.0C730.0 -933.3 700.0 -716.7 680.0 -600.0C660.0 -483.3 638.3 -385.0 620.0 -300.0C601.7 -215.0 585.3 -150.0 570.0 -90.0C554.7 -30.0 538.3 16.7 528.0 60.0C517.7 103.3 510.0 132.5 508.0 170.0C506.0 207.5 509.0 248.3 516.0 285.0C523.0 321.7 534.3 357.5 550.0 390.0C565.7 422.5 585.0 445.0 610.0 480.0C635.0 515.0 661.7 546.7 700.0 600.0C738.3 653.3 788.3 733.3 840.0 800.0C891.7 866.7 948.3 883.3 1010.0 1000.0C1071.7 1116.7 1176.7 1416.7 1210.0 1500.0L3000 1500 L3000 -1000Z"/></clipPath>
+                                <mask id="river-mask" maskUnits="userSpaceOnUse" x="-1600" y="-1200" width="4800" height="3000"><path d="M100 -1000 C110 -520 160 -250 180 -20 C230 80 190 130 270 190 C340 250 300 320 390 450 C440 560 600 650 790 710 C900 745 1000 770 1100 810" fill="none" stroke="#fff" stroke-width="104"/></mask>
+                                <path id="blvd-path" d="M-700.0 -60.0C-653.3 -51.7 -503.3 -30.0 -420.0 -10.0C-336.7 10.0 -276.7 38.3 -200.0 60.0C-123.3 81.7 -31.7 96.7 40.0 120.0C111.7 143.3 168.3 176.3 230.0 200.0C291.7 223.7 361.7 240.3 410.0 262.0C458.3 283.7 481.7 302.0 520.0 330.0C558.3 358.0 620.0 413.3 640.0 430.0"/>
+                                <path id="seaside-path" d="M710.0 -1000.0C700.0 -933.3 670.0 -716.7 650.0 -600.0C630.0 -483.3 608.3 -385.0 590.0 -300.0C571.7 -215.0 555.3 -150.0 540.0 -90.0C524.7 -30.0 508.3 16.7 498.0 60.0C487.7 103.3 480.0 132.5 478.0 170.0C476.0 207.5 479.0 248.3 486.0 285.0C493.0 321.7 504.3 357.5 520.0 390.0C535.7 422.5 555.0 445.0 580.0 480.0C605.0 515.0 631.7 546.7 670.0 600.0C708.3 653.3 758.3 733.3 810.0 800.0C861.7 866.7 918.3 883.3 980.0 1000.0C1041.7 1116.7 1146.7 1416.7 1180.0 1500.0"/>
                             </defs>
-                            <rect width="600" height="420" fill="url(#satellite-ground)"/>
-                            <rect width="600" height="420" fill="url(#urban-texture)" opacity=".82"/>
-                            <path d="M0 0H600V420H0Z" fill="#07100f" opacity=".24"/>
-                            <path d="M0 0L600 420M600 0L0 420" stroke="#a0a080" stroke-width=".6" opacity=".08"/>
+
+                            <!-- GROUND -->
+                            <rect x="-2300" y="-1900" width="5200" height="4200" fill="#141c1a"/>
+
+                            <g transform="rotate(-7 300 210)">
+                                <rect x="-1500" y="-1100" width="3600" height="2600" fill="url(#urban-texture)"/>
+                            </g>
+
+                            <!-- DISTRICTS -->
+                            <path d="M-300 450 L260 440 L250 900 L-300 920Z" fill="url(#industrial)"/>
+                            <path d="M620.0 -1000.0C610.0 -933.3 580.0 -716.7 560.0 -600.0C540.0 -483.3 518.3 -385.0 500.0 -300.0C481.7 -215.0 465.3 -150.0 450.0 -90.0C434.7 -30.0 418.3 16.7 408.0 60.0C397.7 103.3 390.0 132.5 388.0 170.0C386.0 207.5 389.0 248.3 396.0 285.0C403.0 321.7 414.3 357.5 430.0 390.0C445.7 422.5 465.0 445.0 490.0 480.0C515.0 515.0 541.7 546.7 580.0 600.0C618.3 653.3 668.3 733.3 720.0 800.0C771.7 866.7 828.3 883.3 890.0 1000.0C951.7 1116.7 1056.7 1416.7 1090.0 1500.0L1210 1500 L1010 1000 L840 800 L700 600 L610 480 L550 390 L516 285 L508 170 L528 60 L570 -90 L620 -300 L680 -600 L740 -1000Z" fill="url(#resort)"/>
+
+                            <g transform="rotate(-7 300 210)">
+                                <rect x="-219" y="-44" width="45" height="62" rx="3" fill="#183221"/><rect x="-219" y="-44" width="45" height="62" rx="3" fill="url(#trees)"/><rect x="-84" y="263" width="49" height="62" rx="3" fill="#183221"/><rect x="-84" y="263" width="49" height="62" rx="3" fill="url(#trees)"/><rect x="-168" y="24" width="78" height="46" rx="3" fill="#183221"/><rect x="-168" y="24" width="78" height="46" rx="3" fill="url(#trees)"/><rect x="354" y="-167" width="44" height="43" rx="3" fill="#183221"/><rect x="354" y="-167" width="44" height="43" rx="3" fill="url(#trees)"/><rect x="-294" y="375" width="69" height="40" rx="3" fill="#183221"/><rect x="-294" y="375" width="69" height="40" rx="3" fill="url(#trees)"/><rect x="-219" y="24" width="45" height="46" rx="3" fill="#183221"/><rect x="-219" y="24" width="45" height="46" rx="3" fill="url(#trees)"/><rect x="292" y="-167" width="56" height="43" rx="3" fill="#183221"/><rect x="292" y="-167" width="56" height="43" rx="3" fill="url(#trees)"/><rect x="-29" y="421" width="56" height="56" rx="3" fill="#183221"/><rect x="-29" y="421" width="56" height="56" rx="3" fill="url(#trees)"/><rect x="354" y="24" width="44" height="46" rx="3" fill="#183221"/><rect x="354" y="24" width="44" height="46" rx="3" fill="url(#trees)"/><rect x="-29" y="-44" width="56" height="62" rx="3" fill="#183221"/><rect x="-29" y="-44" width="56" height="62" rx="3" fill="url(#trees)"/><rect x="-294" y="421" width="69" height="56" rx="3" fill="#183221"/><rect x="-294" y="421" width="69" height="56" rx="3" fill="url(#trees)"/><rect x="241" y="24" width="45" height="46" rx="3" fill="#183221"/><rect x="241" y="24" width="45" height="46" rx="3" fill="url(#trees)"/><rect x="292" y="76" width="56" height="57" rx="3" fill="#183221"/><rect x="292" y="76" width="56" height="57" rx="3" fill="url(#trees)"/><rect x="-219" y="-118" width="45" height="68" rx="3" fill="#183221"/><rect x="-219" y="-118" width="45" height="68" rx="3" fill="url(#trees)"/><rect x="-219" y="421" width="45" height="56" rx="3" fill="#183221"/><rect x="-219" y="421" width="45" height="56" rx="3" fill="url(#trees)"/><rect x="-29" y="-118" width="56" height="68" rx="3" fill="#183221"/><rect x="-29" y="-118" width="56" height="68" rx="3" fill="url(#trees)"/>
+                                <!-- local streets -->
+                                <g fill="none" stroke="#3d494c" stroke-width="2.3"><path d="M-1500 -1100V1500M-1375 -1100V1500M-1302 -1100V1500M-1251 -1100V1500M-1117 -1100V1500M-1063 -1100V1500M-992 -1100V1500M-861 -1100V1500M-800 -1100V1500M-750 -1100V1500M-622 -1100V1500M-548 -1100V1500M-496 -1100V1500M-380 -1100V1500M-297 -1100V1500M-222 -1100V1500M-87 -1100V1500M-32 -1100V1500M30 -1100V1500M165 -1100V1500M238 -1100V1500M289 -1100V1500M401 -1100V1500M484 -1100V1500M540 -1100V1500M680 -1100V1500M737 -1100V1500M819 -1100V1500M958 -1100V1500M1025 -1100V1500M1108 -1100V1500M1221 -1100V1500M1305 -1100V1500M1365 -1100V1500M1490 -1100V1500M1573 -1100V1500M1625 -1100V1500M1760 -1100V1500M1821 -1100V1500M1900 -1100V1500M2057 -1100V1500"/><path d="M-1500 -1100H2100M-1500 -1029H2100M-1500 -893H2100M-1500 -832H2100M-1500 -775H2100M-1500 -665H2100M-1500 -618H2100M-1500 -557H2100M-1500 -409H2100M-1500 -346H2100M-1500 -276H2100M-1500 -170H2100M-1500 -121H2100M-1500 -47H2100M-1500 73H2100M-1500 136H2100M-1500 187H2100M-1500 328H2100M-1500 372H2100M-1500 418H2100M-1500 543H2100M-1500 607H2100M-1500 680H2100M-1500 797H2100M-1500 844H2100M-1500 903H2100M-1500 1021H2100M-1500 1066H2100M-1500 1127H2100M-1500 1257H2100M-1500 1323H2100M-1500 1387H2100"/></g>
+                                <!-- avenues -->
+                                <g fill="none" stroke="#182224" stroke-width="9"><path d="M-1432 -1100V1500M-1199 -1100V1500M-941 -1100V1500M-697 -1100V1500M-433 -1100V1500M-171 -1100V1500M81 -1100V1500M351 -1100V1500M606 -1100V1500M874 -1100V1500M1167 -1100V1500M1436 -1100V1500M1709 -1100V1500M1982 -1100V1500"/><path d="M-1500 -958H2100M-1500 -722H2100M-1500 -482H2100M-1500 -216H2100M-1500 21H2100M-1500 260H2100M-1500 480H2100M-1500 751H2100M-1500 975H2100M-1500 1197H2100M-1500 1430H2100"/></g>
+                                <g fill="none" stroke="#56636a" stroke-width="6"><path d="M-1432 -1100V1500M-1199 -1100V1500M-941 -1100V1500M-697 -1100V1500M-433 -1100V1500M-171 -1100V1500M81 -1100V1500M351 -1100V1500M606 -1100V1500M874 -1100V1500M1167 -1100V1500M1436 -1100V1500M1709 -1100V1500M1982 -1100V1500"/><path d="M-1500 -958H2100M-1500 -722H2100M-1500 -482H2100M-1500 -216H2100M-1500 21H2100M-1500 260H2100M-1500 480H2100M-1500 751H2100M-1500 975H2100M-1500 1197H2100M-1500 1430H2100"/></g>
+                                <g fill="none" stroke="#b9bfa8" stroke-width=".7" opacity=".35" stroke-dasharray="7 7"><path d="M-1432 -1100V1500M-1199 -1100V1500M-941 -1100V1500M-697 -1100V1500M-433 -1100V1500M-171 -1100V1500M81 -1100V1500M351 -1100V1500M606 -1100V1500M874 -1100V1500M1167 -1100V1500M1436 -1100V1500M1709 -1100V1500M1982 -1100V1500"/><path d="M-1500 -958H2100M-1500 -722H2100M-1500 -482H2100M-1500 -216H2100M-1500 21H2100M-1500 260H2100M-1500 480H2100M-1500 751H2100M-1500 975H2100M-1500 1197H2100M-1500 1430H2100"/></g>
+                            </g>
+
+                            <!-- INDUSTRIAL PARK + BIG PARK -->
+                            <path d="M120.0 430.0C138.3 418.3 188.3 413.3 210.0 420.0C231.7 426.7 248.3 450.0 250.0 470.0C251.7 490.0 238.3 526.7 220.0 540.0C201.7 553.3 160.0 558.3 140.0 550.0C120.0 541.7 103.3 510.0 100.0 490.0C96.7 470.0 101.7 441.7 120.0 430.0Z" fill="#183221"/><path d="M120.0 430.0C138.3 418.3 188.3 413.3 210.0 420.0C231.7 426.7 248.3 450.0 250.0 470.0C251.7 490.0 238.3 526.7 220.0 540.0C201.7 553.3 160.0 558.3 140.0 550.0C120.0 541.7 103.3 510.0 100.0 490.0C96.7 470.0 101.7 441.7 120.0 430.0Z" fill="url(#trees)"/>
+                            <path d="M-300 450 L260 440 M-300 560 L260 552 M-300 680 L255 672 M-300 800 L252 792 M-120 440 L-125 920 M40 440 L38 920" fill="none" stroke="#454f50" stroke-width="3"/>
 
                             <!-- RIVER -->
+                            <path d="M100 -1000 C110 -520 160 -250 180 -20 C230 80 190 130 270 190 C340 250 300 320 390 450 C440 560 600 650 790 710 C900 745 1000 770 1100 810" fill="none" stroke="#2c4a49" stroke-width="113"/>
+                            <path d="M100 -1000 C110 -520 160 -250 180 -20 C230 80 190 130 270 190 C340 250 300 320 390 450 C440 560 600 650 790 710 C900 745 1000 770 1100 810" fill="none" stroke="#0e2229" stroke-width="105"/>
+                            <path d="M100 -1000 C110 -520 160 -250 180 -20 C230 80 190 130 270 190 C340 250 300 320 390 450 C440 560 600 650 790 710 C900 745 1000 770 1100 810" fill="none" stroke="#17333a" stroke-width="66" opacity=".75"/>
+                            <path d="M100 -1000 C110 -520 160 -250 180 -20 C230 80 190 130 270 190 C340 250 300 320 390 450 C440 560 600 650 790 710 C900 745 1000 770 1100 810" fill="none" stroke="#6f8a82" stroke-width="1.5" opacity=".6"/>
 
-                            <path
-                                d="M180 -20 C230 80 190 130 270 190 C340 250 300 320 390 450"
-                                fill="none"
-                                stroke="#182d31"
-                                stroke-width="105"
-                            />
+                            <!-- ARTERIALS (boulevard, ring road) -->
+                            <path d="M-300.0 -300.0C-260.0 -270.0 -130.0 -160.0 -60.0 -120.0C10.0 -80.0 60.0 -65.0 120.0 -60.0C180.0 -55.0 241.7 -93.3 300.0 -90.0C358.3 -86.7 426.7 -58.3 470.0 -40.0C513.3 -21.7 545.0 10.0 560.0 20.0" fill="none" stroke="#182224" stroke-width="8"/><path d="M-300.0 -300.0C-260.0 -270.0 -130.0 -160.0 -60.0 -120.0C10.0 -80.0 60.0 -65.0 120.0 -60.0C180.0 -55.0 241.7 -93.3 300.0 -90.0C358.3 -86.7 426.7 -58.3 470.0 -40.0C513.3 -21.7 545.0 10.0 560.0 20.0" fill="none" stroke="#5a676c" stroke-width="5.2"/>
+                            <path d="M-700.0 -60.0C-653.3 -51.7 -503.3 -30.0 -420.0 -10.0C-336.7 10.0 -276.7 38.3 -200.0 60.0C-123.3 81.7 -31.7 96.7 40.0 120.0C111.7 143.3 168.3 176.3 230.0 200.0C291.7 223.7 361.7 240.3 410.0 262.0C458.3 283.7 481.7 302.0 520.0 330.0C558.3 358.0 620.0 413.3 640.0 430.0" fill="none" stroke="#2a2316" stroke-width="10"/><path d="M-700.0 -60.0C-653.3 -51.7 -503.3 -30.0 -420.0 -10.0C-336.7 10.0 -276.7 38.3 -200.0 60.0C-123.3 81.7 -31.7 96.7 40.0 120.0C111.7 143.3 168.3 176.3 230.0 200.0C291.7 223.7 361.7 240.3 410.0 262.0C458.3 283.7 481.7 302.0 520.0 330.0C558.3 358.0 620.0 413.3 640.0 430.0" fill="none" stroke="#c0a35a" stroke-width="6.6"/><path d="M-700.0 -60.0C-653.3 -51.7 -503.3 -30.0 -420.0 -10.0C-336.7 10.0 -276.7 38.3 -200.0 60.0C-123.3 81.7 -31.7 96.7 40.0 120.0C111.7 143.3 168.3 176.3 230.0 200.0C291.7 223.7 361.7 240.3 410.0 262.0C458.3 283.7 481.7 302.0 520.0 330.0C558.3 358.0 620.0 413.3 640.0 430.0" fill="none" stroke="#efe3b4" stroke-width=".8" stroke-dasharray="6 6" opacity=".6"/>
 
-                            <path
-                                d="M180 -20 C230 80 190 130 270 190 C340 250 300 320 390 450"
-                                fill="none"
-                                stroke="#65766a"
-                                stroke-width="2"
-                            />
-
-
-                            <!-- STREETS -->
-
-                            <g
-                                fill="none"
-                                stroke="#526064"
-                                stroke-width="2"
-                                opacity="0.65"
-                            >
-
-                                <path d="M0 45 L600 80"/>
-                                <path d="M0 100 L600 125"/>
-                                <path d="M0 170 L600 180"/>
-                                <path d="M0 245 L600 250"/>
-                                <path d="M0 320 L600 310"/>
-                                <path d="M0 385 L600 370"/>
-
-                                <path d="M60 0 L80 420"/>
-                                <path d="M145 0 L160 420"/>
-                                <path d="M260 0 L280 420"/>
-                                <path d="M380 0 L400 420"/>
-                                <path d="M480 0 L490 420"/>
-                                <path d="M560 0 L550 420"/>
-
+                            <!-- BRIDGES over the river -->
+                            <g mask="url(#river-mask)">
+                                <g transform="rotate(-7 300 210)" fill="none">
+                                    <path d="M-1500 -958H2100M-1500 -722H2100M-1500 -482H2100M-1500 -216H2100M-1500 21H2100M-1500 260H2100M-1500 480H2100M-1500 751H2100M-1500 975H2100M-1500 1197H2100M-1500 1430H2100" stroke="#7a8688" stroke-width="10"/><path d="M-1500 -958H2100M-1500 -722H2100M-1500 -482H2100M-1500 -216H2100M-1500 21H2100M-1500 260H2100M-1500 480H2100M-1500 751H2100M-1500 975H2100M-1500 1197H2100M-1500 1430H2100" stroke="#56636a" stroke-width="6"/>
+                                </g>
+                                <path d="M-700.0 -60.0C-653.3 -51.7 -503.3 -30.0 -420.0 -10.0C-336.7 10.0 -276.7 38.3 -200.0 60.0C-123.3 81.7 -31.7 96.7 40.0 120.0C111.7 143.3 168.3 176.3 230.0 200.0C291.7 223.7 361.7 240.3 410.0 262.0C458.3 283.7 481.7 302.0 520.0 330.0C558.3 358.0 620.0 413.3 640.0 430.0" fill="none" stroke="#7d7458" stroke-width="12"/><path d="M-700.0 -60.0C-653.3 -51.7 -503.3 -30.0 -420.0 -10.0C-336.7 10.0 -276.7 38.3 -200.0 60.0C-123.3 81.7 -31.7 96.7 40.0 120.0C111.7 143.3 168.3 176.3 230.0 200.0C291.7 223.7 361.7 240.3 410.0 262.0C458.3 283.7 481.7 302.0 520.0 330.0C558.3 358.0 620.0 413.3 640.0 430.0" fill="none" stroke="#c0a35a" stroke-width="6.6"/><path d="M-700.0 -60.0C-653.3 -51.7 -503.3 -30.0 -420.0 -10.0C-336.7 10.0 -276.7 38.3 -200.0 60.0C-123.3 81.7 -31.7 96.7 40.0 120.0C111.7 143.3 168.3 176.3 230.0 200.0C291.7 223.7 361.7 240.3 410.0 262.0C458.3 283.7 481.7 302.0 520.0 330.0C558.3 358.0 620.0 413.3 640.0 430.0" fill="none" stroke="#efe3b4" stroke-width=".8" stroke-dasharray="6 6" opacity=".6"/>
                             </g>
 
+                            <!-- LAKE -->
+                            <path d="M-130.0 330.0C-121.7 313.3 -106.7 300.0 -90.0 292.0C-73.3 284.0 -48.3 281.3 -30.0 282.0C-11.7 282.7 3.3 289.7 20.0 296.0C36.7 302.3 58.0 309.0 70.0 320.0C82.0 331.0 93.7 348.3 92.0 362.0C90.3 375.7 73.7 392.3 60.0 402.0C46.3 411.7 26.7 413.3 10.0 420.0C-6.7 426.7 -21.7 440.0 -40.0 442.0C-58.3 444.0 -83.3 440.3 -100.0 432.0C-116.7 423.7 -135.0 409.0 -140.0 392.0C-145.0 375.0 -138.3 346.7 -130.0 330.0Z" fill="none" stroke="#1f4630" stroke-width="22" stroke-linejoin="round" opacity=".8"/>
+                            <path d="M-130.0 330.0C-121.7 313.3 -106.7 300.0 -90.0 292.0C-73.3 284.0 -48.3 281.3 -30.0 282.0C-11.7 282.7 3.3 289.7 20.0 296.0C36.7 302.3 58.0 309.0 70.0 320.0C82.0 331.0 93.7 348.3 92.0 362.0C90.3 375.7 73.7 392.3 60.0 402.0C46.3 411.7 26.7 413.3 10.0 420.0C-6.7 426.7 -21.7 440.0 -40.0 442.0C-58.3 444.0 -83.3 440.3 -100.0 432.0C-116.7 423.7 -135.0 409.0 -140.0 392.0C-145.0 375.0 -138.3 346.7 -130.0 330.0Z" fill="#0f3138" stroke="#2f6a66" stroke-width="2"/>
+                            <path d="M-130.0 330.0C-121.7 313.3 -106.7 300.0 -90.0 292.0C-73.3 284.0 -48.3 281.3 -30.0 282.0C-11.7 282.7 3.3 289.7 20.0 296.0C36.7 302.3 58.0 309.0 70.0 320.0C82.0 331.0 93.7 348.3 92.0 362.0C90.3 375.7 73.7 392.3 60.0 402.0C46.3 411.7 26.7 413.3 10.0 420.0C-6.7 426.7 -21.7 440.0 -40.0 442.0C-58.3 444.0 -83.3 440.3 -100.0 432.0C-116.7 423.7 -135.0 409.0 -140.0 392.0C-145.0 375.0 -138.3 346.7 -130.0 330.0Z" fill="#14434b" opacity=".6" transform="translate(-4 -3) scale(.9)" style="transform-origin:-20px 360px"/>
 
-                            <!-- SECONDARY STREETS -->
-
-                            <g
-                                fill="none"
-                                stroke="#c0b998"
-                                stroke-width="1.2"
-                            >
-
-                                <path d="M0 20 L600 400"/>
-                                <path d="M0 350 L600 40"/>
-                                <path d="M30 0 L350 420"/>
-                                <path d="M520 0 L180 420"/>
-
+                            <!-- SEA, BEACH, SEASIDE ROAD -->
+                            <path d="M740.0 -1000.0C730.0 -933.3 700.0 -716.7 680.0 -600.0C660.0 -483.3 638.3 -385.0 620.0 -300.0C601.7 -215.0 585.3 -150.0 570.0 -90.0C554.7 -30.0 538.3 16.7 528.0 60.0C517.7 103.3 510.0 132.5 508.0 170.0C506.0 207.5 509.0 248.3 516.0 285.0C523.0 321.7 534.3 357.5 550.0 390.0C565.7 422.5 585.0 445.0 610.0 480.0C635.0 515.0 661.7 546.7 700.0 600.0C738.3 653.3 788.3 733.3 840.0 800.0C891.7 866.7 948.3 883.3 1010.0 1000.0C1071.7 1116.7 1176.7 1416.7 1210.0 1500.0" fill="none" stroke="#a99a74" stroke-width="13" opacity=".85"/>
+                            <path d="M740.0 -1000.0C730.0 -933.3 700.0 -716.7 680.0 -600.0C660.0 -483.3 638.3 -385.0 620.0 -300.0C601.7 -215.0 585.3 -150.0 570.0 -90.0C554.7 -30.0 538.3 16.7 528.0 60.0C517.7 103.3 510.0 132.5 508.0 170.0C506.0 207.5 509.0 248.3 516.0 285.0C523.0 321.7 534.3 357.5 550.0 390.0C565.7 422.5 585.0 445.0 610.0 480.0C635.0 515.0 661.7 546.7 700.0 600.0C738.3 653.3 788.3 733.3 840.0 800.0C891.7 866.7 948.3 883.3 1010.0 1000.0C1071.7 1116.7 1176.7 1416.7 1210.0 1500.0L3000 1500 L3000 -1000Z" fill="url(#sea-grad)"/>
+                            <g clip-path="url(#sea-clip)" fill="none">
+                                <path d="M774.0 -1000.0C764.0 -933.3 734.0 -716.7 714.0 -600.0C694.0 -483.3 672.3 -385.0 654.0 -300.0C635.7 -215.0 619.3 -150.0 604.0 -90.0C588.7 -30.0 572.3 16.7 562.0 60.0C551.7 103.3 544.0 132.5 542.0 170.0C540.0 207.5 543.0 248.3 550.0 285.0C557.0 321.7 568.3 357.5 584.0 390.0C599.7 422.5 619.0 445.0 644.0 480.0C669.0 515.0 695.7 546.7 734.0 600.0C772.3 653.3 822.3 733.3 874.0 800.0C925.7 866.7 982.3 883.3 1044.0 1000.0C1105.7 1116.7 1210.7 1416.7 1244.0 1500.0" stroke="#2d8a86" stroke-width="22" opacity=".28"/>
+                                <path d="M810.0 -1000.0C800.0 -933.3 770.0 -716.7 750.0 -600.0C730.0 -483.3 708.3 -385.0 690.0 -300.0C671.7 -215.0 655.3 -150.0 640.0 -90.0C624.7 -30.0 608.3 16.7 598.0 60.0C587.7 103.3 580.0 132.5 578.0 170.0C576.0 207.5 579.0 248.3 586.0 285.0C593.0 321.7 604.3 357.5 620.0 390.0C635.7 422.5 655.0 445.0 680.0 480.0C705.0 515.0 731.7 546.7 770.0 600.0C808.3 653.3 858.3 733.3 910.0 800.0C961.7 866.7 1018.3 883.3 1080.0 1000.0C1141.7 1116.7 1246.7 1416.7 1280.0 1500.0" stroke="#7cc5bb" stroke-width=".8" opacity=".16"/>
+                                <path d="M870.0 -990.0C860.0 -923.3 830.0 -706.7 810.0 -590.0C790.0 -473.3 768.3 -375.0 750.0 -290.0C731.7 -205.0 715.3 -140.0 700.0 -80.0C684.7 -20.0 668.3 26.7 658.0 70.0C647.7 113.3 640.0 142.5 638.0 180.0C636.0 217.5 639.0 258.3 646.0 295.0C653.0 331.7 664.3 367.5 680.0 400.0C695.7 432.5 715.0 455.0 740.0 490.0C765.0 525.0 791.7 556.7 830.0 610.0C868.3 663.3 918.3 743.3 970.0 810.0C1021.7 876.7 1078.3 893.3 1140.0 1010.0C1201.7 1126.7 1306.7 1426.7 1340.0 1510.0" stroke="#7cc5bb" stroke-width=".8" opacity=".12"/>
+                                <path d="M950.0 -980.0C940.0 -913.3 910.0 -696.7 890.0 -580.0C870.0 -463.3 848.3 -365.0 830.0 -280.0C811.7 -195.0 795.3 -130.0 780.0 -70.0C764.7 -10.0 748.3 36.7 738.0 80.0C727.7 123.3 720.0 152.5 718.0 190.0C716.0 227.5 719.0 268.3 726.0 305.0C733.0 341.7 744.3 377.5 760.0 410.0C775.7 442.5 795.0 465.0 820.0 500.0C845.0 535.0 871.7 566.7 910.0 620.0C948.3 673.3 998.3 753.3 1050.0 820.0C1101.7 886.7 1158.3 903.3 1220.0 1020.0C1281.7 1136.7 1386.7 1436.7 1420.0 1520.0" stroke="#7cc5bb" stroke-width=".8" opacity=".09"/>
                             </g>
+                            <path d="M740.0 -1000.0C730.0 -933.3 700.0 -716.7 680.0 -600.0C660.0 -483.3 638.3 -385.0 620.0 -300.0C601.7 -215.0 585.3 -150.0 570.0 -90.0C554.7 -30.0 538.3 16.7 528.0 60.0C517.7 103.3 510.0 132.5 508.0 170.0C506.0 207.5 509.0 248.3 516.0 285.0C523.0 321.7 534.3 357.5 550.0 390.0C565.7 422.5 585.0 445.0 610.0 480.0C635.0 515.0 661.7 546.7 700.0 600.0C738.3 653.3 788.3 733.3 840.0 800.0C891.7 866.7 948.3 883.3 1010.0 1000.0C1071.7 1116.7 1176.7 1416.7 1210.0 1500.0" fill="none" stroke="#d9efe8" stroke-width="1.1" opacity=".55"/>
+                            <path d="M710.0 -1000.0C700.0 -933.3 670.0 -716.7 650.0 -600.0C630.0 -483.3 608.3 -385.0 590.0 -300.0C571.7 -215.0 555.3 -150.0 540.0 -90.0C524.7 -30.0 508.3 16.7 498.0 60.0C487.7 103.3 480.0 132.5 478.0 170.0C476.0 207.5 479.0 248.3 486.0 285.0C493.0 321.7 504.3 357.5 520.0 390.0C535.7 422.5 555.0 445.0 580.0 480.0C605.0 515.0 631.7 546.7 670.0 600.0C708.3 653.3 758.3 733.3 810.0 800.0C861.7 866.7 918.3 883.3 980.0 1000.0C1041.7 1116.7 1146.7 1416.7 1180.0 1500.0" fill="none" stroke="#161d1e" stroke-width="9"/><path d="M710.0 -1000.0C700.0 -933.3 670.0 -716.7 650.0 -600.0C630.0 -483.3 608.3 -385.0 590.0 -300.0C571.7 -215.0 555.3 -150.0 540.0 -90.0C524.7 -30.0 508.3 16.7 498.0 60.0C487.7 103.3 480.0 132.5 478.0 170.0C476.0 207.5 479.0 248.3 486.0 285.0C493.0 321.7 504.3 357.5 520.0 390.0C535.7 422.5 555.0 445.0 580.0 480.0C605.0 515.0 631.7 546.7 670.0 600.0C708.3 653.3 758.3 733.3 810.0 800.0C861.7 866.7 918.3 883.3 980.0 1000.0C1041.7 1116.7 1146.7 1416.7 1180.0 1500.0" fill="none" stroke="#7f8b89" stroke-width="5.6"/><path d="M710.0 -1000.0C700.0 -933.3 670.0 -716.7 650.0 -600.0C630.0 -483.3 608.3 -385.0 590.0 -300.0C571.7 -215.0 555.3 -150.0 540.0 -90.0C524.7 -30.0 508.3 16.7 498.0 60.0C487.7 103.3 480.0 132.5 478.0 170.0C476.0 207.5 479.0 248.3 486.0 285.0C493.0 321.7 504.3 357.5 520.0 390.0C535.7 422.5 555.0 445.0 580.0 480.0C605.0 515.0 631.7 546.7 670.0 600.0C708.3 653.3 758.3 733.3 810.0 800.0C861.7 866.7 918.3 883.3 980.0 1000.0C1041.7 1116.7 1146.7 1416.7 1180.0 1500.0" fill="none" stroke="#e5ebe8" stroke-width=".7" stroke-dasharray="5 6" opacity=".5"/>
 
+                            <!-- LABELS -->
+                            <g transform="rotate(-7 300 210)"><text x="300" y="17.5" class="st">ASTER AVENUE</text><text x="60" y="476.5" class="st">CENTRAL STREET</text><text transform="translate(347.5 300) rotate(-90)" class="st">HARBOR ROAD</text><text transform="translate(77.5 250) rotate(-90)" class="st">MARKET STREET</text></g>
+                            <text class="st" dy="-4.5"><textPath href="#blvd-path" startOffset="40">ASTER BOULEVARD</textPath></text>
+                            <text class="st" dy="-4.5"><textPath href="#seaside-path" startOffset="170">SEASIDE BOULEVARD</textPath></text>
+                            <text class="wl" x="640" y="170">ASTER BAY</text>
+                            <text class="wl" x="-62" y="365" style="font-size:8px;letter-spacing:2px">Lake Aster</text>
+                            <text class="dl" x="-10" y="40">OLD TOWN</text>
+                            <text class="dl" x="395" y="410">CENTRAL DISTRICT</text>
+                            <text class="dl" x="-120" y="640">INDUSTRIAL ZONE</text>
+                            <text class="dl" transform="translate(222 -30) rotate(72)">RIVERSIDE</text>
+
+                            <!-- POINTS OF INTEREST -->
+                            <g><circle cx="215" cy="42" r="5.4" fill="#8a63c0" stroke="#0b1110" stroke-width="1"/><circle cx="215" cy="42" r="1.9" fill="#e8ede6"/><text x="223" y="44.5" text-anchor="start" class="poi">Aster University</text></g><g><circle cx="262" cy="350" r="5.4" fill="#4f7fc0" stroke="#0b1110" stroke-width="1"/><circle cx="262" cy="350" r="1.9" fill="#e8ede6"/><text x="270" y="352.5" text-anchor="start" class="poi">Central Police Dept.</text></g><g><circle cx="440" cy="236" r="5.4" fill="#c0587f" stroke="#0b1110" stroke-width="1"/><circle cx="440" cy="236" r="1.9" fill="#e8ede6"/><text x="448" y="238.5" text-anchor="start" class="poi">Riverside Hospital</text></g><g><circle cx="468" cy="262" r="5.4" fill="#8a63c0" stroke="#0b1110" stroke-width="1"/><circle cx="468" cy="262" r="1.9" fill="#e8ede6"/><text x="460" y="264.5" text-anchor="end" class="poi">Water Park</text></g><g><circle cx="60" cy="215" r="5.4" fill="#c58f3c" stroke="#0b1110" stroke-width="1"/><circle cx="60" cy="215" r="1.9" fill="#e8ede6"/><text x="68" y="217.5" text-anchor="start" class="poi">Old Market</text></g><g><circle cx="448" cy="52" r="5.4" fill="#c0587f" stroke="#0b1110" stroke-width="1"/><circle cx="448" cy="52" r="1.9" fill="#e8ede6"/><text x="456" y="54.5" text-anchor="start" class="poi">Aster Hotel</text></g><g><circle cx="498" cy="352" r="5.4" fill="#3f9a6a" stroke="#0b1110" stroke-width="1"/><circle cx="498" cy="352" r="1.9" fill="#e8ede6"/><text x="490" y="354.5" text-anchor="end" class="poi">Harbor Beach</text></g><g><circle cx="180" cy="505" r="5.4" fill="#8a8f88" stroke="#0b1110" stroke-width="1"/><circle cx="180" cy="505" r="1.9" fill="#e8ede6"/><text x="188" y="507.5" text-anchor="start" class="poi">Logistics Hub</text></g><g><circle cx="330" cy="128" r="5.4" fill="#4f7fc0" stroke="#0b1110" stroke-width="1"/><circle cx="330" cy="128" r="1.9" fill="#e8ede6"/><text x="338" y="130.5" text-anchor="start" class="poi">City Library</text></g>
+
+                            <!-- ARCHIVE BUILDING -->
+                            <rect x="343" y="195" width="34" height="30" fill="#6b7762" opacity=".6" stroke="#aeb8aa" stroke-opacity=".55"/>
 
                             <!-- INVESTIGATION ROUTE -->
-
-                            <path
-                                d="M100 280 L230 220 L360 260 L490 145"
-                                fill="none"
-                                stroke="#d2d5d2"
-                                stroke-width="2"
-                                stroke-dasharray="7 8"
-                                opacity="0.8"
-                            />
-
+                            <path d="M100 280 L230 220 L360 260 L490 145" fill="none" stroke="#e1e4e0" stroke-width="2" stroke-dasharray="7 8" opacity="0.92"/>
 
                             <!-- MAP MARKERS -->
-
                             <g fill="#d5d9d6">
                                 <circle cx="115" cy="110" r="9"/>
                                 <circle cx="450" cy="320" r="9"/>
                                 <circle cx="500" cy="100" r="9"/>
                             </g>
-
                             <g fill="#172326">
                                 <circle cx="115" cy="110" r="4"/>
                                 <circle cx="450" cy="320" r="4"/>
                                 <circle cx="500" cy="100" r="4"/>
                             </g>
 
-
                             <!-- MAIN LOCATION -->
-
-                            <circle
-                                cx="360"
-                                cy="210"
-                                r="22"
-                                fill="none"
-                                stroke="#c52f39"
-                                stroke-width="3"
-                            />
-
-                            <circle
-                                cx="360"
-                                cy="210"
-                                r="9"
-                                fill="#c52f39"
-                            />
-
-                            <path
-                                d="M360 174 V246 M324 210 H396"
-                                stroke="#c52f39"
-                                stroke-width="2"
-                            />
-
+                            <circle cx="360" cy="210" r="22" fill="none" stroke="#c52f39" stroke-width="3"/>
+                            <circle cx="360" cy="210" r="9" fill="#c52f39"/>
+                            <path d="M360 174 V246 M324 210 H396" stroke="#c52f39" stroke-width="2"/>
 
                             <!-- NORTH INDICATOR -->
-
-                            <text
-                                x="550"
-                                y="35"
-                                fill="#d5d9d6"
-                                font-size="16"
-                                font-family="Roboto"
-                            >
-                                N
-                            </text>
-
-                            <path
-                                d="M550 45 L542 65 L550 60 L558 65 Z"
-                                fill="#d5d9d6"
-                            />
+                            <text x="556" y="20" fill="#e6ebe7" font-size="16" font-family="Roboto">N</text>
+                            <path d="M560 28 L552 48 L560 43 L568 48 Z" fill="#e6ebe7"/>
 
                         </svg>
 
@@ -845,7 +823,7 @@
             <span></span><span></span><span></span>
         </div>
 
-        <audio id="background-music" src="assets/audio/Moonlight_Sonata.ogg" loop preload="auto"></audio>
+        <audio id="background-music" src="assets/audio/Moonlight_Sonata.ogg" loop preload="metadata"></audio>
 
         <div class="footer-case-info">
             <span id="footer-case-number">Case #001</span>

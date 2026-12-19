@@ -76,7 +76,7 @@
     // Cấu hình nguồn nhạc.
     audio.src = AUDIO_SRC;
     audio.loop = true;
-    audio.preload = "auto";
+    audio.preload = "metadata";
 
     // Không tự phát ngoài trạng thái đã lưu.
     audio.autoplay = false;
