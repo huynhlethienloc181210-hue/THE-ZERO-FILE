@@ -741,10 +741,10 @@ function renderCase() {
         const placeholder = cover.querySelector(".cover-placeholder");
 
         if (currentCase.image) {
-            cover.style.backgroundImage =
-                `linear-gradient(rgba(17,25,27,.15), rgba(17,25,27,.65)), url("${currentCase.image}")`;
+            // Hiển thị trọn vẹn ảnh bìa: không cắt (contain), không phủ lớp tối.
+            cover.style.backgroundImage = `url("${currentCase.image}")`;
 
-            cover.style.backgroundSize = "cover";
+            cover.style.backgroundSize = "contain";
             cover.style.backgroundPosition = "center";
             cover.style.backgroundRepeat = "no-repeat";
 
