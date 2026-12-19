@@ -4270,6 +4270,9 @@ function renderQuiz() {
             </article>`;
     }).join("");
 
+    // A batch is complete only after every question in the active round has an answer.
+    const batchComplete = questions.length > 0 && checkedCount === questions.length;
+
     let footerMarkup = "";
     if (batchComplete) {
         if (activeQuizType === "deduction" && report.length) {
