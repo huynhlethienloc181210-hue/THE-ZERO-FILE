@@ -83,7 +83,7 @@
             return profile.avatarData;
         }
 
-        if (!profile.avatar || profile.avatar === "none") return "";
+        if (!profile.avatar || profile.avatar === "none") return "assets/avatars/default.png";
         return `assets/avatars/${profile.avatar}.png`;
     }
 
@@ -109,9 +109,20 @@
 
         if (headerImage) {
             if (avatarSource) {
+                headerImage.onerror = () => {
+                    headerImage.onerror = null;
+                    if (headerImage.src !== new URL("assets/avatars/default.png", document.baseURI).href) {
+                        headerImage.src = "assets/avatars/default.png";
+                    } else {
+                        headerImage.style.display = "none";
+                        if (headerLetter) {
+                            headerLetter.textContent = initial;
+                            headerLetter.style.display = "grid";
+                        }
+                    }
+                };
                 headerImage.src = avatarSource;
                 headerImage.style.display = "block";
-                headerImage.onerror = () => { headerImage.style.display = "none"; };
             } else {
                 headerImage.removeAttribute("src");
                 headerImage.style.display = "none";
@@ -119,17 +130,28 @@
         }
 
         if (headerLetter) {
-            headerLetter.textContent = avatarSource ? "" : "";
-            headerLetter.style.display = avatarSource ? "none" : "none";
+            headerLetter.textContent = "";
+            headerLetter.style.display = "none";
         }
 
         if (previewName) previewName.textContent = name;
 
         if (previewImage) {
             if (avatarSource) {
+                previewImage.onerror = () => {
+                    previewImage.onerror = null;
+                    if (previewImage.src !== new URL("assets/avatars/default.png", document.baseURI).href) {
+                        previewImage.src = "assets/avatars/default.png";
+                    } else {
+                        previewImage.style.display = "none";
+                        if (previewLetter) {
+                            previewLetter.textContent = initial;
+                            previewLetter.style.display = "grid";
+                        }
+                    }
+                };
                 previewImage.src = avatarSource;
                 previewImage.style.display = "block";
-                previewImage.onerror = () => { previewImage.style.display = "none"; };
             } else {
                 previewImage.removeAttribute("src");
                 previewImage.style.display = "none";

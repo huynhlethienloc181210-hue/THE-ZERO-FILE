@@ -1,0 +1,26 @@
+THE ZERO FILE — IMAGE REPAIR + OPTIMIZATION
+
+Completed
+1. Restored every image file that was actually present in the supplied RAR.
+2. Converted supplied character portraits to WebP with stable ASCII filenames.
+3. Corrected the CASE #001 portrait reference for Pham Thu Ha.
+4. Extracted a dedicated Nguyen Minh An portrait crop from the supplied CASE #001 cover.
+5. Corrected the Pham Duc Thanh filename so the URL is consistent across Windows, ZIP, and GitHub Pages.
+6. Added unique illustrated dossier cover files for CASE #002–#014 because those cover images were referenced by JSON but absent from the RAR.
+7. Added cover artwork to the case archive cards, with lazy loading and async decoding.
+8. Cleared character image URLs only where the corresponding photo file was not present in the uploaded RAR, preventing broken-image requests.
+9. Retained the previous Quiz batchComplete fix and deferred background-music loading.
+
+Source limitation
+The supplied RAR contains individual portraits only through CASE #008, and does not include the portrait for Le Thi Ngoc Anh or portraits for CASE #009–#014. Those missing portraits are not fabricated or assigned to other characters. Their profile cards continue to use the built-in initials fallback until their real portrait files are supplied/generated.
+
+Validation
+- JSON parsed successfully.
+- JavaScript syntax checks passed.
+- Every referenced case cover exists.
+- Every non-empty character image reference exists.
+- All shipped raster images passed Pillow verification.
+- Actual deployment/network performance must still be checked in the browser after publishing.
+
+Security
+server/.env is intentionally excluded from the ZIP; keep credentials in your private local copy and never upload them to a public repository.

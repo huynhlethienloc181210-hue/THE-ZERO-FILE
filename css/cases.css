@@ -201,3 +201,14 @@ html.zf-light-theme .archive-brand .brand-logo-image { border-color:#b99b70 !imp
 .archive-result-limits{color:#c8bca9;}
 .archive-result-closing{margin:18px 0 0;padding:14px 16px;background:rgba(200,167,122,.08);border:1px solid rgba(200,167,122,.2);color:#e3c9a5;font-size:13px;line-height:1.8;}
 @media(max-width:640px){.archive-result-panel{padding:18px}.archive-result-body,.archive-result-detail{font-size:13px}}
+
+
+/* Case artwork: show the supplied/created dossier cover without stretching it. */
+.case-card-cover { width:100%; height:154px; margin:15px 0 4px; overflow:hidden; border:1px solid rgba(197,168,121,.28); background:#10191c; }
+.case-card-cover img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+.case-card-cover-missing { background:radial-gradient(ellipse at 78% 24%,rgba(174,54,65,.16),transparent 42%),linear-gradient(135deg,#1b2d30,#101719); }
+.case-card-cover-fallback { box-sizing:border-box; width:100%; height:100%; padding:18px 22px; display:flex; flex-direction:column; justify-content:center; gap:8px; color:#e8e1d2; border:1px solid rgba(200,167,122,.22); background:repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.018) 18px 19px); }
+.case-card-cover-fallback span { color:#c8a77a; font:10px 'Roboto Mono',monospace; letter-spacing:.18em; }
+.case-card-cover-fallback strong { color:#f0e8d8; font:700 clamp(24px,3vw,34px) 'Roboto Mono',monospace; letter-spacing:.08em; }
+.case-card-cover-fallback small { color:#aeb9b6; font:11px 'Roboto Mono',monospace; letter-spacing:.08em; line-height:1.5; }
+@media(max-width:700px){ .case-card-cover { height:138px; } }

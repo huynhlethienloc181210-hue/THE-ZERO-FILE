@@ -1,0 +1,19 @@
+THE ZERO FILE — CASE COVER PATH FIX
+
+Applied to the latest uploaded RAR source.
+
+Changes
+1. Updated every top-level CASE image path in data/cases.json to the same convention: assets/avatars/cases/case_NNN.png.
+2. Confirmed the archive contains case_001.png, case_002.png, case_003.png, and case_004.png. The existing cover artwork is preserved.
+3. Updated the case archive cards to try case_NNN.png, then .webp, then .svg, then any declared custom path.
+4. Updated the investigation page to use the same number-based search and to display the current CASE number in its fallback cover.
+5. Added a designed fallback card with the correct CASE number and title when artwork for that CASE has not yet been added.
+
+Adding future artwork
+Place the image in assets/avatars/cases/ and name it case_005.png, case_006.png, etc. The archive and investigation pages will discover it automatically. WebP or SVG with the same base name is also accepted.
+
+Current limitation
+This uploaded RAR contains actual case-cover PNG files only for CASE #001–#004. CASE #005–#014 will show the numbered fallback until their separate artwork files are added. No cover art is copied from another CASE.
+
+Security
+The private server/.env file is excluded from this ZIP. Keep your own local copy outside the public repository.

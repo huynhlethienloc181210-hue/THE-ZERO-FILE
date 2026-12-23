@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm tra ảnh | THE ZERO FILE</title>
+<style>
+:root{color-scheme:dark}body{margin:0;padding:28px;background:#0d1b20;color:#e7e3d8;font:15px/1.55 system-ui,sans-serif}main{max-width:1050px;margin:auto}h1{font-family:Georgia,serif}.summary{padding:14px 18px;border:1px solid #36525a;border-radius:12px;margin:18px 0}.ok{color:#9bd2a5}.bad{color:#ff9a9a}.entry{display:grid;grid-template-columns:100px 1fr;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #233a40}.entry img{width:100px;height:72px;object-fit:contain;background:#13262c;border-radius:6px}.path{font:12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;color:#b8c8cc}small{color:#a9b9bd}@media(max-width:600px){body{padding:16px}.entry{grid-template-columns:72px 1fr}.entry img{width:72px;height:60px}}
+</style></head>
+<body><main><h1>THE ZERO FILE · Image Check</h1><p>Trang này kiểm tra các ảnh logo, avatar điều tra viên, ảnh bìa và chân dung được khai báo trong <code>data/cases.json</code>.</p><div class="summary" id="summary">Đang kiểm tra đường dẫn ảnh…</div><div id="results"></div></main>
+<script>
+(async()=>{
+ const items=[
+  'assets/images/logo.png','assets/avatars/default.png',
+  'assets/avatars/investigator_01.png','assets/avatars/investigator_02.png',
+  'assets/avatars/investigator_03.png','assets/avatars/investigator_04.png'
+ ];
+ try{
+  const r=await fetch('./data/cases.json',{cache:'no-store'});
+  if(!r.ok) throw new Error('Không tải được data/cases.json (HTTP '+r.status+')');
+  const data=await r.json();
+  const walk=x=>{if(Array.isArray(x)){x.forEach(walk);return;}if(x&&typeof x==='object'){for(const [k,v] of Object.entries(x)){if(['image','avatar','cover','logo'].includes(k.toLowerCase())&&typeof v==='string'&&v.startsWith('assets/'))items.push(v);walk(v);}}};
+  walk(data);
+ }catch(e){document.getElementById('summary').textContent=e.message;}
+ const unique=[...new Set(items)];let done=0,failed=0;
+ const list=document.getElementById('results');
+ for(const src of unique){
+  const row=document.createElement('div');row.className='entry';
+  const img=document.createElement('img');img.alt='';
+  const info=document.createElement('div');info.className='path';info.textContent=src;
+  const status=document.createElement('small');status.textContent='Đang kiểm tra…';info.appendChild(document.createElement('br'));info.appendChild(status);row.append(img,info);list.appendChild(row);
+  img.onload=()=>{done++;status.textContent='OK · ảnh tải được';status.className='ok';update();};
+  img.onerror=()=>{failed++;status.textContent='LỖI · không tải được';status.className='bad';update();};
+  img.src=src;
+ }
+ function update(){document.getElementById('summary').innerHTML=`Đã kiểm tra ${done+failed}/${unique.length} đường dẫn · <span class="ok">${done} ảnh OK</span> · <span class="bad">${failed} ảnh lỗi</span>.`}
+})();
+</script></body></html>

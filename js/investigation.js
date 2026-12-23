@@ -683,7 +683,7 @@ function renderCase() {
     const subtitle = localize(currentCase.subtitle);
     const description = localize(currentCase.description);
 
-    const caseNumber = currentCase.number || "001";
+    const caseNumber = String(currentCase.number || "001").padStart(3, "0");
 
     setText("#case-number", `CASE #${caseNumber}`);
 
@@ -734,30 +734,57 @@ function renderCase() {
         title || "THE ZERO FILE"
     );
 
-    // CASE COVER IMAGE
+    // CASE COVER IMAGE — always resolve by case number so newly added
+    // case_005.png, case_006.png, etc. are picked up without editing the UI code.
     const cover = $("#case-cover");
 
     if (cover) {
         const placeholder = cover.querySelector(".cover-placeholder");
+        const placeholderNumber = placeholder?.querySelector("strong");
+        const placeholderLabel = placeholder?.querySelector("span");
+        const placeholderNote = placeholder?.querySelector("small");
 
-        if (currentCase.image) {
-            cover.style.backgroundImage =
-                `linear-gradient(rgba(17,25,27,.15), rgba(17,25,27,.65)), url("${currentCase.image}")`;
+        if (placeholderNumber) placeholderNumber.textContent = caseNumber;
+        if (placeholderLabel) placeholderLabel.textContent = t("case");
+        if (placeholderNote) placeholderNote.textContent = t("classifiedFile");
 
-            cover.style.backgroundSize = "cover";
-            cover.style.backgroundPosition = "center";
-            cover.style.backgroundRepeat = "no-repeat";
+        cover.style.backgroundImage = "";
+        if (placeholder) placeholder.hidden = false;
 
-            if (placeholder) {
-                placeholder.hidden = true;
-            }
-        } else {
-            cover.style.backgroundImage = "";
+        const coverBase = `assets/avatars/cases/case_${caseNumber}`;
+        const coverCandidates = [...new Set([
+            `${coverBase}.png`,
+            `${coverBase}.webp`,
+            `${coverBase}.svg`,
+            currentCase.image || ""
+        ].filter(Boolean))];
+        const caseIdAtRender = currentCase.id;
+        let coverAttempt = 0;
 
-            if (placeholder) {
-                placeholder.hidden = false;
-            }
-        }
+        const tryNextCover = () => {
+            if (coverAttempt >= coverCandidates.length) return;
+            const coverSource = coverCandidates[coverAttempt++];
+            const coverProbe = new Image();
+
+            coverProbe.onload = () => {
+                if (currentCase?.id !== caseIdAtRender) return;
+                cover.style.backgroundImage =
+                    `linear-gradient(rgba(17,25,27,.15), rgba(17,25,27,.65)), url("${coverSource}")`;
+                cover.style.backgroundSize = "cover";
+                cover.style.backgroundPosition = "center";
+                cover.style.backgroundRepeat = "no-repeat";
+                if (placeholder) placeholder.hidden = true;
+            };
+
+            coverProbe.onerror = () => {
+                if (currentCase?.id !== caseIdAtRender) return;
+                tryNextCover();
+            };
+
+            coverProbe.src = coverSource;
+        };
+
+        tryNextCover();
     }
 
     document.title =
@@ -2647,10 +2674,25 @@ function createCharacterPortrait(character, className = "zero-character-portrait
         image.src = imageSource;
         image.alt = name;
         image.loading = "lazy";
+        image.decoding = "async";
+        image.fetchPriority = "low";
 
+        const portraitFallbacks = [];
+        if (/\.webp$/i.test(imageSource)) {
+            portraitFallbacks.push(imageSource.replace(/\.webp$/i, ".png"));
+        }
+        let portraitFallbackIndex = 0;
         image.addEventListener("error", () => {
+            if (portraitFallbackIndex < portraitFallbacks.length) {
+                image.src = portraitFallbacks[portraitFallbackIndex++];
+                return;
+            }
             image.remove();
+            wrapper.classList.add("zero-portrait-image-missing");
         });
+        image.addEventListener("load", () => {
+            wrapper.classList.add("zero-portrait-image-loaded");
+        }, { once: true });
 
         wrapper.appendChild(image);
     }

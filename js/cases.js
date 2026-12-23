@@ -185,7 +185,46 @@
       window.location.href = `investigation.html?${params.toString()}`;
     });
 
-    article.append(top, title, subtitle, description, meta);
+    const cover = document.createElement("div");
+    cover.className = "case-card-cover";
+    const coverImage = document.createElement("img");
+    const caseNumber = String(caseFile.number || "001").padStart(3, "0");
+    const declaredCover = caseFile.image || "";
+    const coverBase = `assets/avatars/cases/case_${caseNumber}`;
+    const coverCandidates = [...new Set([
+      `${coverBase}.png`,
+      `${coverBase}.webp`,
+      `${coverBase}.svg`,
+      declaredCover
+    ].filter(Boolean))];
+    let coverAttempt = 0;
+    coverImage.alt = localized(caseFile.title) || `CASE ${caseFile.number || ""}`;
+    coverImage.loading = "lazy";
+    coverImage.decoding = "async";
+    coverImage.addEventListener("error", () => {
+      coverAttempt += 1;
+      if (coverAttempt < coverCandidates.length) {
+        coverImage.src = coverCandidates[coverAttempt];
+        return;
+      }
+      cover.classList.add("case-card-cover-missing");
+      coverImage.remove();
+
+      const fallback = document.createElement("div");
+      fallback.className = "case-card-cover-fallback";
+      const fallbackKicker = document.createElement("span");
+      fallbackKicker.textContent = language === "vi" ? "THE ZERO FILE · HỒ SƠ MẬT" : "THE ZERO FILE · CLASSIFIED";
+      const fallbackNumber = document.createElement("strong");
+      fallbackNumber.textContent = `CASE / ${caseNumber}`;
+      const fallbackTitle = document.createElement("small");
+      fallbackTitle.textContent = localized(caseFile.title) || (language === "vi" ? "HỒ SƠ ĐIỀU TRA" : "INVESTIGATION FILE");
+      fallback.append(fallbackKicker, fallbackNumber, fallbackTitle);
+      cover.appendChild(fallback);
+    });
+    coverImage.src = coverCandidates[0];
+    cover.appendChild(coverImage);
+
+    article.append(top, cover, title, subtitle, description, meta);
 
     const connection = localized(caseFile.connection || caseFile.storyLink);
     if (connection) {

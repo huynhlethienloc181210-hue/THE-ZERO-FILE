@@ -1,0 +1,20 @@
+THE ZERO FILE — PERFORMANCE OPTIMIZATION
+
+Changes applied
+1. Converted 30 large character/case images from PNG to WebP and updated the available image paths in data/cases.json.
+2. Resized character portraits to a maximum 1000 x 1000 pixels and compressed them as WebP (quality 83).
+3. Optimized the displayed logo as WebP; retained a smaller PNG copy for favicon compatibility.
+4. Added asynchronous decoding and low fetch priority to dynamically created character portraits, while keeping lazy loading.
+5. Changed background music loading so the 9 MB audio file is not requested on initial page load. It is loaded only after a user gesture requests playback; the saved music preference and controls remain in place.
+6. Fixed the missing batchComplete declaration in js/investigation.js so the Quiz renderer can determine when a round is complete.
+7. Added a fallback for case-cover images that are referenced by the data but absent from the supplied archive.
+
+Validation
+- JavaScript syntax checks passed for the project scripts.
+- data/cases.json parses successfully.
+- Available converted image paths in data/cases.json were updated.
+
+Important notes
+- The supplied RAR references 43 image files that are not present in the archive. Those references were not deleted or replaced with invented images. Character portraits already have an initials fallback; missing case covers now fall back to the designed placeholder.
+- The original archive contained server/.env. It is intentionally not included in this ZIP because it may contain private credentials. Keep your own local copy outside any public repository. Use server/.env.example as a template if needed.
+- Optimization was checked statically. Actual loading speed depends on hosting, network, and browser; this package has not been performance-tested on the user's live GitHub Pages site.

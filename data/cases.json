@@ -104,7 +104,7 @@
           "vi": "Nhân viên quản lý hồ sơ AR-017 tại Central Archive. Có đăng ký làm thêm trong ngày xảy ra vụ việc. Thời điểm rời khỏi tòa nhà chưa được xác nhận.",
           "en": "Records management officer AR-017 at Central Archive. Registered for overtime on the day of the incident. The actual time of departure has not been confirmed."
         },
-        "image": "assets/avatars/characters/character_001.png"
+        "image": "assets/avatars/characters/001.Nguyen_Minh_An.webp"
       },
       "title": {
         "vi": "Kho lưu trữ im lặng",
@@ -267,7 +267,7 @@
         {
           "id": "character_001",
           "code": "CHAR-001",
-          "image": "assets/avatars/cases/case_001.png",
+          "image": "assets/avatars/characters/001.Nguyen_Minh_An.webp",
           "name": {
             "vi": "Nguyễn Minh An",
             "en": "Nguyen Minh An"
@@ -296,7 +296,7 @@
         {
           "id": "character_002",
           "code": "CHAR-002",
-          "image": "assets/avatars/characters/001.Tran_Gia_Huy.png",
+          "image": "assets/avatars/characters/001.Tran_Gia_Huy.webp",
           "name": {
             "vi": "Trần Gia Huy",
             "en": "Tran Gia Huy"
@@ -325,7 +325,7 @@
         {
           "id": "character_003",
           "code": "CHAR-003",
-          "image": "assets/avatars/characters/character_001.png",
+          "image": "assets/avatars/characters/001.Pham_Thu_Ha.webp",
           "name": {
             "vi": "Phạm Thu Hà",
             "en": "Pham Thu Ha"
@@ -354,7 +354,7 @@
         {
           "id": "character_004",
           "code": "CHAR-004",
-          "image": "assets/avatars/characters/001.Le_Quoc_Bao.png",
+          "image": "assets/avatars/characters/001.Le_Quoc_Bao.webp",
           "name": {
             "vi": "Lê Quốc Bảo",
             "en": "Le Quoc Bao"
@@ -383,7 +383,7 @@
         {
           "id": "character_005",
           "code": "CHAR-005",
-          "image": "assets/avatars/characters/001.khanh_linh.png",
+          "image": "assets/avatars/characters/001.khanh_linh.webp",
           "name": {
             "vi": "Đỗ Khánh Linh",
             "en": "Do Khanh Linh"
@@ -1511,7 +1511,7 @@
             "en": "Project Leader"
           },
           "gender": "male",
-          "image": "assets/avatars/characters/002.Nguyen_Hoang_Nam.png",
+          "image": "assets/avatars/characters/002.Nguyen_Hoang_Nam.webp",
           "description": {
             "vi": "Phụ trách nội dung và tiến độ dự án. Nam cho biết mình là người cuối cùng nhìn thấy tập tài liệu trước khi nó biến mất.",
             "en": "Responsible for project content and progress. Nam claims he was the last person to see the file before it disappeared."
@@ -1536,7 +1536,7 @@
             "en": "Project Secretary - Witness"
           },
           "gender": "female",
-          "image": "assets/avatars/characters/002.Tran_Thi_Ngoc_Mai.png",
+          "image": "assets/avatars/characters/002.Tran_Thi_Ngoc_Mai.webp",
           "description": {
             "vi": "Phụ trách ghi chép các cuộc họp và lịch trình làm việc. Mai có một bản ghi thời gian chưa được đối chiếu.",
             "en": "Responsible for meeting notes and work schedules. Mai possesses a time record that has not yet been cross-checked."
@@ -1561,7 +1561,7 @@
             "en": "Equipment Manager"
           },
           "gender": "male",
-          "image": "assets/avatars/characters/002.Phạm_Đức_Thành.png",
+          "image": "assets/avatars/characters/002.Pham_Duc_Thanh.webp",
           "description": {
             "vi": "Quản lý một số thiết bị trong phòng dự án và có quyền tiếp cận khu vực lưu trữ.",
             "en": "Manages equipment in the project room and has access to the archive area."
@@ -1586,7 +1586,7 @@
             "en": "Document Archivist"
           },
           "gender": "female",
-          "image": "assets/avatars/characters/002.Le_Nguyen_Bao_Tran.png",
+          "image": "assets/avatars/characters/002.Le_Nguyen_Bao_Tran.webp",
           "description": {
             "vi": "Quản lý danh mục tài liệu dự án và phát hiện một mục chưa được xác nhận trong danh sách bàn giao.",
             "en": "Manages the project document inventory and discovered an unconfirmed item in the handover list."
@@ -2790,7 +2790,7 @@
       "id": "case_003",
       "number": "003",
       "chapterId": "chapter_02",
-      "image": "assets/cases/cases_003.png",
+      "image": "assets/avatars/cases/case_003.png",
       "victim": {
         "vi": "Nguyễn Minh An",
         "en": "Nguyen Minh An"
@@ -2809,7 +2809,7 @@
           "en": "Records management officer AR-017 at the Central Archive, whose whereabouts remain unknown in CASE-001. CASE-003 focuses on verifying a call recorded from An's extension on the evening of November 27, 2026; this file makes no conclusion about An's current condition or whereabouts."
         },
         "image": [
-          "assets/characters/character_001.png"
+          "assets/avatars/characters/001.Nguyen_Minh_An.webp"
         ]
       },
       "title": {
@@ -3046,7 +3046,7 @@
         {
           "id": "character_003_001",
           "code": "CHAR-003-01",
-          "image": "assets/avatars/characters/003.Vu_Hoang_Nhat_Minh.png",
+          "image": "assets/avatars/characters/003.Vu_Hoang_Nhat_Minh.webp",
           "name": {
             "vi": "Vũ Hoàng Nhật Minh",
             "en": "Vu Hoang Nhat Minh"
@@ -3075,7 +3075,7 @@
         {
           "id": "character_003_002",
           "code": "CHAR-003-02",
-          "image": "assets/avatars/characters/003.Nguyen_Tran_Thao_Vy.png",
+          "image": "assets/avatars/characters/003.Nguyen_Tran_Thao_Vy.webp",
           "name": {
             "vi": "Nguyễn Trần Thảo Vy",
             "en": "Nguyen Tran Thao Vy"
@@ -3104,7 +3104,7 @@
         {
           "id": "character_003_003",
           "code": "CHAR-003-03",
-          "image": "assets/avatars/characters/003.Dang_Hoang_Phuc.png",
+          "image": "assets/avatars/characters/003.Dang_Hoang_Phuc.webp",
           "name": {
             "vi": "Đặng Hoàng Phúc",
             "en": "Dang Hoang Phuc"
@@ -3133,7 +3133,7 @@
         {
           "id": "character_003_004",
           "code": "CHAR-003-04",
-          "image": "assets/avatars/characters/003.Bui_Thi_Ngoc_Han.png",
+          "image": "assets/avatars/characters/003.Bui_Thi_Ngoc_Han.webp",
           "name": {
             "vi": "Bùi Thị Ngọc Hân",
             "en": "Bui Thi Ngoc Han"
@@ -3162,7 +3162,7 @@
         {
           "id": "character_003_005",
           "code": "CHAR-003-05",
-          "image": "assets/avatars/characters/003.Tran_Anh_Tu.png",
+          "image": "assets/avatars/characters/003.Tran_Anh_Tu.webp",
           "name": {
             "vi": "Trần Anh Tú",
             "en": "Tran Anh Tu"
@@ -3969,7 +3969,7 @@
       "id": "case_004",
       "number": "004",
       "chapterId": "chapter_03",
-      "image": "assets/cases/case_004.png",
+      "image": "assets/avatars/cases/case_004.png",
       "title": {
         "vi": "Bí mật tầng 17",
         "en": "The Secret of Floor 17"
@@ -4279,7 +4279,7 @@
         {
           "id": "character_004_001",
           "code": "CHAR-004-01",
-          "image": "assets/avatars/characters/004.Tran_Quoc_Khanh.png",
+          "image": "assets/avatars/characters/004.Tran_Quoc_Khanh.webp",
           "name": {
             "vi": "Trần Quốc Khánh",
             "en": "Tran Quoc Khanh"
@@ -4308,7 +4308,7 @@
         {
           "id": "character_004_002",
           "code": "CHAR-004-02",
-          "image": "assets/avatars/characters/004.Pham_Dieu_Linh.png",
+          "image": "assets/avatars/characters/004.Pham_Dieu_Linh.webp",
           "name": {
             "vi": "Phạm Diệu Linh",
             "en": "Pham Dieu Linh"
@@ -4337,7 +4337,7 @@
         {
           "id": "character_004_003",
           "code": "CHAR-004-03",
-          "image": "assets/avatars/characters/004.Ly_Minh_Khang.png",
+          "image": "assets/avatars/characters/004.Ly_Minh_Khang.webp",
           "name": {
             "vi": "Lý Minh Khang",
             "en": "Ly Minh Khang"
@@ -4366,7 +4366,7 @@
         {
           "id": "character_004_004",
           "code": "CHAR-004-04",
-          "image": "assets/avatars/characters/004.Nguyen_Hai_Yen.png",
+          "image": "assets/avatars/characters/004.Nguyen_Hai_Yen.webp",
           "name": {
             "vi": "Nguyễn Hải Yến",
             "en": "Nguyen Hai Yen"
@@ -4777,7 +4777,7 @@
       "id": "case_005",
       "number": "005",
       "chapterId": "chapter_03",
-      "image": "assets/cases/case_005.png",
+      "image": "assets/avatars/cases/case_005.png",
       "title": {
         "vi": "Bức thư không người gửi",
         "en": "The Letter with No Sender"
@@ -5087,7 +5087,7 @@
         {
           "id": "character_005_001",
           "code": "CHAR-005-01",
-          "image": "assets/avatars/characters/005.Hoang_Duc_Anh.png",
+          "image": "assets/avatars/characters/005.Hoang_Duc_Anh.webp",
           "name": {
             "vi": "Hoàng Đức Anh",
             "en": "Hoang Duc Anh"
@@ -5116,7 +5116,7 @@
         {
           "id": "character_005_002",
           "code": "CHAR-005-02",
-          "image": "assets/avatars/characters/005.Vo_Thanh_Truc.png",
+          "image": "assets/avatars/characters/005.Vo_Thanh_Truc.webp",
           "name": {
             "vi": "Võ Thanh Trúc",
             "en": "Vo Thanh Truc"
@@ -5145,7 +5145,7 @@
         {
           "id": "character_005_003",
           "code": "CHAR-005-03",
-          "image": "assets/avatars/characters/005.Dinh_Gia_Bao.png",
+          "image": "assets/avatars/characters/005.Dinh_Gia_Bao.webp",
           "name": {
             "vi": "Đình Gia Bảo",
             "en": "Dinh Gia Bao"
@@ -5174,7 +5174,7 @@
         {
           "id": "character_005_004",
           "code": "CHAR-005-04",
-          "image": "assets/avatars/characters/005.Lam_Khanh_Chi.png",
+          "image": "assets/avatars/characters/005.Lam_Khanh_Chi.webp",
           "name": {
             "vi": "Lâm Khánh Chi",
             "en": "Lam Khanh Chi"
@@ -5203,7 +5203,7 @@
         {
           "id": "character_005_005",
           "code": "CHAR-005-05",
-          "image": "assets/avatars/characters/005.Nguyen_Tuan_Anh.png",
+          "image": "assets/avatars/characters/005.Nguyen_Tuan_Anh.webp",
           "name": {
             "vi": "Nguyễn Tuấn Anh",
             "en": "Nguyen Tuan Anh"
@@ -5636,7 +5636,7 @@
       "id": "case_006",
       "number": "006",
       "chapterId": "chapter_03",
-      "image": "assets/cases/case_006.png",
+      "image": "assets/avatars/cases/case_006.png",
       "title": {
         "vi": "Dấu vết trong phòng thí nghiệm",
         "en": "Traces in the Laboratory"
@@ -5946,7 +5946,7 @@
         {
           "id": "character_006_001",
           "code": "CHAR-006-01",
-          "image": "assets/avatars/characters/006.Nguyen_Thanh_Dat.png",
+          "image": "assets/avatars/characters/006.Nguyen_Thanh_Dat.webp",
           "name": {
             "vi": "Nguyễn Thành Đạt",
             "en": "Nguyen Thanh Dat"
@@ -5975,7 +5975,7 @@
         {
           "id": "character_006_002",
           "code": "CHAR-006-02",
-          "image": "assets/avatars/characters/006.Truong_Bao_Ngoc.png",
+          "image": "assets/avatars/characters/006.Truong_Bao_Ngoc.webp",
           "name": {
             "vi": "Trương Bảo Ngọc",
             "en": "Truong Bao Ngoc"
@@ -6004,7 +6004,7 @@
         {
           "id": "character_006_003",
           "code": "CHAR-006-03",
-          "image": "assets/avatars/characters/006.Phan_Tuan_Kiet.png",
+          "image": "assets/avatars/characters/006.Phan_Tuan_Kiet.webp",
           "name": {
             "vi": "Phan Tuấn Kiệt",
             "en": "Phan Tuan Kiet"
@@ -6033,7 +6033,7 @@
         {
           "id": "character_006_004",
           "code": "CHAR-006-04",
-          "image": "assets/avatars/characters/006.Do_Minh_Chau.png",
+          "image": "assets/avatars/characters/006.Do_Minh_Chau.webp",
           "name": {
             "vi": "Đỗ Minh Châu",
             "en": "Do Minh Chau"
@@ -6444,7 +6444,7 @@
       "id": "case_007",
       "number": "007",
       "chapterId": "chapter_03",
-      "image": "assets/cases/case_007.png",
+      "image": "assets/avatars/cases/case_007.png",
       "title": {
         "vi": "Người quan sát vô danh",
         "en": "The Anonymous Observer"
@@ -6754,7 +6754,7 @@
         {
           "id": "character_007_001",
           "code": "CHAR-007-01",
-          "image": "assets/avatars/characters/007.Le_Hoang_Long.png",
+          "image": "assets/avatars/characters/007.Le_Hoang_Long.webp",
           "name": {
             "vi": "Lê Hoàng Long",
             "en": "Le Hoang Long"
@@ -6783,7 +6783,7 @@
         {
           "id": "character_007_002",
           "code": "CHAR-007-02",
-          "image": "assets/avatars/characters/007.Nguyen_Phuong_Thao.png",
+          "image": "assets/avatars/characters/007.Nguyen_Phuong_Thao.webp",
           "name": {
             "vi": "Nguyễn Phương Thảo",
             "en": "Nguyen Phuong Thao"
@@ -6812,7 +6812,7 @@
         {
           "id": "character_007_003",
           "code": "CHAR-007-03",
-          "image": "assets/avatars/characters/007.Tran_Minh_Quan.png",
+          "image": "assets/avatars/characters/007.Tran_Minh_Quan.webp",
           "name": {
             "vi": "Trần Minh Quân",
             "en": "Tran Minh Quan"
@@ -6841,7 +6841,7 @@
         {
           "id": "character_007_004",
           "code": "CHAR-007-04",
-          "image": "assets/avatars/characters/007.Vo_Duc_Huy.png",
+          "image": "assets/avatars/characters/007.Vo_Duc_Huy.webp",
           "name": {
             "vi": "Võ Đức Huy",
             "en": "Vo Duc Huy"
@@ -6870,7 +6870,7 @@
         {
           "id": "character_007_005",
           "code": "CHAR-007-05",
-          "image": "assets/avatars/characters/007.Pham_Khanh_An.png",
+          "image": "assets/avatars/characters/007.Pham_Khanh_An.webp",
           "name": {
             "vi": "Phạm Khánh An",
             "en": "Pham Khanh An"
@@ -7303,7 +7303,7 @@
       "id": "case_008",
       "number": "008",
       "chapterId": "chapter_04",
-      "image": "assets/cases/case_008.png",
+      "image": "assets/avatars/cases/case_008.png",
       "title": {
         "vi": "Chiếc chìa khóa thứ hai",
         "en": "The Second Key"
@@ -7613,7 +7613,7 @@
         {
           "id": "character_008_001",
           "code": "CHAR-008-01",
-          "image": "assets/avatars/characters/008.Pham_Anh_Duy.png",
+          "image": "assets/avatars/characters/008.Pham_Anh_Duy.webp",
           "name": {
             "vi": "Phạm Anh Duy",
             "en": "Pham Anh Duy"
@@ -7642,7 +7642,7 @@
         {
           "id": "character_008_002",
           "code": "CHAR-008-02",
-          "image": "assets/avatars/characters/008.Dang_Thu_Trang.png",
+          "image": "assets/avatars/characters/008.Dang_Thu_Trang.webp",
           "name": {
             "vi": "Đặng Thu Trang",
             "en": "Dang Thu Trang"
@@ -7671,7 +7671,7 @@
         {
           "id": "character_008_003",
           "code": "CHAR-008-03",
-          "image": "assets/avatars/characters/008.Bui_Quoc_Viet.png",
+          "image": "assets/avatars/characters/008.Bui_Quoc_Viet.webp",
           "name": {
             "vi": "Bùi Quốc Việt",
             "en": "Bui Quoc Viet"
@@ -7700,7 +7700,7 @@
         {
           "id": "character_008_004",
           "code": "CHAR-008-04",
-          "image": "assets/avatars/characters/008.Le_Thi_Ngoc_Anh.png",
+          "image": "",
           "name": {
             "vi": "Lê Thị Ngọc Ánh",
             "en": "Le Thi Ngoc Anh"
@@ -8111,7 +8111,7 @@
       "id": "case_009",
       "number": "009",
       "chapterId": "chapter_04",
-      "image": "assets/cases/case_009.png",
+      "image": "assets/avatars/cases/case_009.png",
       "title": {
         "vi": "Mật mã dưới lớp bụi",
         "en": "The Cipher Beneath the Dust"
@@ -8421,7 +8421,7 @@
         {
           "id": "character_009_001",
           "code": "CHAR-009-01",
-          "image": "assets/avatars/characters/009.Nguyen_Nhat_Minh.png",
+          "image": "",
           "name": {
             "vi": "Nguyễn Nhật Minh",
             "en": "Nguyen Nhat Minh"
@@ -8450,7 +8450,7 @@
         {
           "id": "character_009_002",
           "code": "CHAR-009-02",
-          "image": "assets/avatars/characters/009.Huynh_Thi_Yen_Nhi.png",
+          "image": "",
           "name": {
             "vi": "Huỳnh Thị Yến Nhi",
             "en": "Huynh Thi Yen Nhi"
@@ -8479,7 +8479,7 @@
         {
           "id": "character_009_003",
           "code": "CHAR-009-03",
-          "image": "assets/avatars/characters/009.Tran_Duc_Tai.png",
+          "image": "",
           "name": {
             "vi": "Trần Đức Tài",
             "en": "Tran Duc Tai"
@@ -8508,7 +8508,7 @@
         {
           "id": "character_009_004",
           "code": "CHAR-009-04",
-          "image": "assets/avatars/characters/009.Phan_Thi_Ha_My.png",
+          "image": "",
           "name": {
             "vi": "Phan Thi Hà My",
             "en": "Phan Thi Ha My"
@@ -8537,7 +8537,7 @@
         {
           "id": "character_009_005",
           "code": "CHAR-009-05",
-          "image": "assets/avatars/characters/009.Le_Nhat_Hao.png",
+          "image": "",
           "name": {
             "vi": "Lê Nhật Hào",
             "en": "Le Nhat Hao"
@@ -8970,7 +8970,7 @@
       "id": "case_010",
       "number": "010",
       "chapterId": "chapter_04",
-      "image": "assets/cases/case_010.png",
+      "image": "assets/avatars/cases/case_010.png",
       "title": {
         "vi": "Cuộc hẹn lúc nửa đêm",
         "en": "The Midnight Appointment"
@@ -9280,7 +9280,7 @@
         {
           "id": "character_010_001",
           "code": "CHAR-010-01",
-          "image": "assets/avatars/characters/010.Do_Anh_Khoa.png",
+          "image": "",
           "name": {
             "vi": "Đỗ Anh Khoa",
             "en": "Do Anh Khoa"
@@ -9309,7 +9309,7 @@
         {
           "id": "character_010_002",
           "code": "CHAR-010-02",
-          "image": "assets/avatars/characters/010.Nguyen_Thi_Minh_Thu.png",
+          "image": "",
           "name": {
             "vi": "Nguyễn Thị Minh Thư",
             "en": "Nguyen Thi Minh Thu"
@@ -9338,7 +9338,7 @@
         {
           "id": "character_010_003",
           "code": "CHAR-010-03",
-          "image": "assets/avatars/characters/010.Le_Thanh_Hung.png",
+          "image": "",
           "name": {
             "vi": "Lê Thanh Hưng",
             "en": "Le Thanh Hung"
@@ -9367,7 +9367,7 @@
         {
           "id": "character_010_004",
           "code": "CHAR-010-04",
-          "image": "assets/avatars/characters/010.Nguyen_Truc_Ngoc.png",
+          "image": "",
           "name": {
             "vi": "Nguyễn Trúc Ngọc",
             "en": "Nguyen Truc Ngoc"
@@ -9778,7 +9778,7 @@
       "id": "case_011",
       "number": "011",
       "chapterId": "chapter_04",
-      "image": "assets/cases/case_011.png",
+      "image": "assets/avatars/cases/case_011.png",
       "title": {
         "vi": "Bản ghi bị chỉnh sửa",
         "en": "The Altered Recording"
@@ -10088,7 +10088,7 @@
         {
           "id": "character_011_001",
           "code": "CHAR-011-01",
-          "image": "assets/avatars/characters/011.Truong_Hoang_Nam.png",
+          "image": "",
           "name": {
             "vi": "Trương Hoàng Nam",
             "en": "Truong Hoang Nam"
@@ -10117,7 +10117,7 @@
         {
           "id": "character_011_002",
           "code": "CHAR-011-02",
-          "image": "assets/avatars/characters/011.Pham_Ngoc_Diep.png",
+          "image": "",
           "name": {
             "vi": "Phạm Ngọc Diệp",
             "en": "Pham Ngoc Diep"
@@ -10146,7 +10146,7 @@
         {
           "id": "character_011_003",
           "code": "CHAR-011-03",
-          "image": "assets/avatars/characters/011.Dinh_Quang_Huy.png",
+          "image": "",
           "name": {
             "vi": "Đinh Quang Huy",
             "en": "Dinh Quang Huy"
@@ -10175,7 +10175,7 @@
         {
           "id": "character_011_004",
           "code": "CHAR-011-04",
-          "image": "assets/avatars/characters/011.Bui_Thi_Thanh_Mai.png",
+          "image": "",
           "name": {
             "vi": "Bùi Thị Thanh Mai",
             "en": "Bui Thi Thanh Mai"
@@ -10204,7 +10204,7 @@
         {
           "id": "character_011_005",
           "code": "CHAR-011-05",
-          "image": "assets/avatars/characters/011.Nguyen_Duc_Long.png",
+          "image": "",
           "name": {
             "vi": "Nguyễn Đức Long",
             "en": "Nguyen Duc Long"
@@ -10637,7 +10637,7 @@
       "id": "case_012",
       "number": "012",
       "chapterId": "chapter_04",
-      "image": "assets/cases/case_012.png",
+      "image": "assets/avatars/cases/case_012.png",
       "title": {
         "vi": "Căn phòng không có trong bản vẽ",
         "en": "The Room Missing from the Blueprint"
@@ -10947,7 +10947,7 @@
         {
           "id": "character_012_001",
           "code": "CHAR-012-01",
-          "image": "assets/avatars/characters/012.Nguyen_Quoc_Bao.png",
+          "image": "",
           "name": {
             "vi": "Nguyễn Quốc Bảo",
             "en": "Nguyen Quoc Bao"
@@ -10976,7 +10976,7 @@
         {
           "id": "character_012_002",
           "code": "CHAR-012-02",
-          "image": "assets/avatars/characters/012.Nguyen_Nhat_Hoang_Anh.png",
+          "image": "",
           "name": {
             "vi": "Nguyễn Nhật Hoàng Anh",
             "en": "Nguyen Nhat Hoang Anh"
@@ -11005,7 +11005,7 @@
         {
           "id": "character_012_003",
           "code": "CHAR-012-03",
-          "image": "assets/avatars/characters/012.Hoang_Minh_Duc.png",
+          "image": "",
           "name": {
             "vi": "Hoàng Minh Đức",
             "en": "Hoang Minh Duc"
@@ -11034,7 +11034,7 @@
         {
           "id": "character_012_004",
           "code": "CHAR-012-04",
-          "image": "assets/avatars/characters/012.Tran_Thanh_Khanh-Ngan.png",
+          "image": "",
           "name": {
             "vi": "Trần Thanh Khánh Ngân",
             "en": "Tran Thanh Khanh Ngan"
@@ -11445,7 +11445,7 @@
       "id": "case_013",
       "number": "013",
       "chapterId": "chapter_04",
-      "image": "assets/cases/case_013.png",
+      "image": "assets/avatars/cases/case_013.png",
       "title": {
         "vi": "Mạng lưới sau bức tường",
         "en": "The Network Behind the Wall"
@@ -11755,7 +11755,7 @@
         {
           "id": "character_013_001",
           "code": "CHAR-013-01",
-          "image": "assets/avatars/characters/013.Huynh_Cong_Thanh.png",
+          "image": "",
           "name": {
             "vi": "Huỳnh Công Thành",
             "en": "Huynh Cong Thanh"
@@ -11784,7 +11784,7 @@
         {
           "id": "character_013_002",
           "code": "CHAR-013-02",
-          "image": "assets/avatars/characters/013.Dang_Thi_Minh_Ngoc.png",
+          "image": "",
           "name": {
             "vi": "Đặng Thị Minh Ngọc",
             "en": "Dang Thi Minh Ngoc"
@@ -11813,7 +11813,7 @@
         {
           "id": "character_013_003",
           "code": "CHAR-013-03",
-          "image": "assets/avatars/characters/013.Phan_Quoc_Thinh.png",
+          "image": "",
           "name": {
             "vi": "Phan Quốc Thịnh",
             "en": "Phan Quoc Thinh"
@@ -11842,7 +11842,7 @@
         {
           "id": "character_013_004",
           "code": "CHAR-013-04",
-          "image": "assets/avatars/characters/013.Le_Bao_Chau.png",
+          "image": "",
           "name": {
             "vi": "Lê Bảo Châu",
             "en": "Le Bao Chau"
@@ -12253,7 +12253,7 @@
       "id": "case_014",
       "number": "014",
       "chapterId": "chapter_04",
-      "image": "assets/cases/case_014.png",
+      "image": "assets/avatars/cases/case_014.png",
       "title": {
         "vi": "Hồ sơ cuối cùng: The Zero File",
         "en": "The Final File: The Zero File"
@@ -12609,7 +12609,7 @@
         {
           "id": "character_014_001",
           "code": "CHAR-014-01",
-          "image": "assets/avatars/characters/014.Thieu_Co_Hoang.png",
+          "image": "",
           "name": {
             "vi": "Thiếu Cơ Hoàng",
             "en": "Thieu Co Hoang"
@@ -12638,7 +12638,7 @@
         {
           "id": "character_014_002",
           "code": "CHAR-014-02",
-          "image": "assets/avatars/characters/014.Tran _Thi_Ngoc_Diem.png",
+          "image": "",
           "name": {
             "vi": "Trần Thị Ngọc Diễm",
             "en": "Tran Thi Ngoc Diem"
@@ -12667,7 +12667,7 @@
         {
           "id": "character_014_003",
           "code": "CHAR-014-03",
-          "image": "assets/avatars/characters/014.Pham_Huynh_Gia_Khiem.png",
+          "image": "",
           "name": {
             "vi": "Phạm Huỳnh Gia Khiêm",
             "en": "Pham Huynh Gia Khiem"
@@ -12696,7 +12696,7 @@
         {
           "id": "character_014_004",
           "code": "CHAR-014-04",
-          "image": "assets/avatars/characters/014.Do_Thi_Thanh_Lam.png",
+          "image": "",
           "name": {
             "vi": "Đỗ Thị Thanh Lam",
             "en": "Do Thi Thanh Lam"
@@ -12725,7 +12725,7 @@
         {
           "id": "character_014_005",
           "code": "CHAR-014-05",
-          "image": "assets/avatars/characters/014.Vu_Hoang_Son.png",
+          "image": "",
           "name": {
             "vi": "Vũ Hoàng Sơn",
             "en": "Vu Hoang Son"

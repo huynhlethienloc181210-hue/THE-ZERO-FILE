@@ -73,10 +73,17 @@
         update(!audio.paused);
     }
 
-    // Cấu hình nguồn nhạc.
-    audio.src = AUDIO_SRC;
+    // Defer the 9 MB music file until the player actually requests playback.
+    // This keeps every page lightweight on first load.
     audio.loop = true;
-    audio.preload = "metadata";
+    audio.preload = "none";
+    let audioSourceLoaded = false;
+
+    function ensureAudioSource() {
+        if (audioSourceLoaded) return;
+        audio.src = AUDIO_SRC;
+        audioSourceLoaded = true;
+    }
 
     // Không tự phát ngoài trạng thái đã lưu.
     audio.autoplay = false;
@@ -148,6 +155,7 @@
         }
 
         try {
+            ensureAudioSource();
             await audio.play();
 
             localStorage.setItem(WANTED_KEY, "true");
@@ -247,15 +255,10 @@
 
     // Chỉ thử phát nếu người chơi chưa chủ động tắt.
     function startIfAllowed() {
-        if (
-            localStorage.getItem(WANTED_KEY) !== "false" &&
-            readSettings().sound !== false
-        ) {
-            tryPlay();
-        } else {
-            audio.pause();
-            update(false);
-        }
+        // Keep the saved preference, but wait for a real user gesture before
+        // downloading or playing the background track.
+        audio.pause();
+        update(false);
     }
 
     if (document.readyState === "loading") {
