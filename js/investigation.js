@@ -753,10 +753,10 @@ function renderCase() {
 
         const coverBase = `assets/avatars/cases/case_${caseNumber}`;
         const coverCandidates = [...new Set([
-            `${coverBase}.png`,
             `${coverBase}.webp`,
-            `${coverBase}.svg`,
-            currentCase.image || ""
+            currentCase.image || "",
+            `${coverBase}.png`,
+            `${coverBase}.svg`
         ].filter(Boolean))];
         const caseIdAtRender = currentCase.id;
         let coverAttempt = 0;
@@ -902,7 +902,7 @@ function renderCase() {
 
 
         updateLog(
-            `${t("objectiveProgress")}: {checkboxes.length}.`
+            `${t("objectiveProgress")}: ${completed}/${checkboxes.length}.`
         );
     }
 
@@ -1168,6 +1168,9 @@ function renderCase() {
 
     function updateLog(message) {
 
+        document.dispatchEvent(new CustomEvent("zero-file-core-activity", {
+            detail: { caseId: currentCaseId, message: String(message || ""), timestamp: new Date().toISOString() }
+        }));
 
         const container = $("#investigation-log");
 
@@ -3116,125 +3119,151 @@ function getEventTitle(event) {
 function renderTimeline() {
     const container = $("#timeline-workspace");
     const count = $("#timeline-view .zero-advanced-count");
-
-
     if (!container) return;
 
-
     const events = [...getTimelineEvents()];
+    const importantKey = `zeroFile.importantTimeline.${currentCaseId}`;
+    const readImportant = () => {
+        try {
+            const value = JSON.parse(localStorage.getItem(importantKey) || "[]");
+            return Array.isArray(value) ? value : [];
+        } catch (_) { return []; }
+    };
+    let importantIds = readImportant();
 
-
-    if (count) {
-        count.textContent = currentLanguage === "vi"
-            ? `${events.length} SỰ KIỆN`
-            : `${events.length} EVENTS`;
-    }
-
-
+    if (count) count.textContent = currentLanguage === "vi"
+        ? `${events.length} SỰ KIỆN`
+        : `${events.length} EVENTS`;
     container.innerHTML = "";
-
 
     if (events.length === 0) {
         const empty = document.createElement("div");
         empty.className = "zero-empty";
-
-
         empty.textContent = currentLanguage === "vi"
             ? "Chưa có dữ liệu dòng thời gian. Hãy bổ sung timeline hoặc events trong cases.json."
             : "No timeline data is available. Add a timeline or events array to cases.json.";
-
-
         container.appendChild(empty);
         return;
     }
 
-
-    events.sort((a, b) => {
-        const timeA = Date.parse(getEventTime(a));
-        const timeB = Date.parse(getEventTime(b));
-
-
-        if (Number.isNaN(timeA) || Number.isNaN(timeB)) {
-            return 0;
-        }
-
-
-        return timeA - timeB;
+    const getEventId = (event, index) => String(event.id || event.code || `timeline_${index + 1}`);
+    const eventSortValue = event => {
+        const raw = getEventTime(event);
+        const parsed = Date.parse(raw);
+        if (!Number.isNaN(parsed)) return parsed;
+        const dateValue = event.date ? Date.parse(event.date) : NaN;
+        if (!Number.isNaN(dateValue)) return dateValue;
+        return null;
+    };
+    const indexedEvents = events.map((event, index) => ({ event, index, id: getEventId(event, index) }));
+    indexedEvents.sort((a, b) => {
+        const timeA = eventSortValue(a.event);
+        const timeB = eventSortValue(b.event);
+        if (timeA === null || timeB === null) return a.index - b.index;
+        return timeA - timeB || a.index - b.index;
     });
 
+    const toolbar = document.createElement("div");
+    toolbar.className = "zero-timeline-toolbar";
+    const search = document.createElement("input");
+    search.type = "search";
+    search.className = "zero-field";
+    search.placeholder = currentLanguage === "vi" ? "Tìm sự kiện, thời gian, địa điểm…" : "Search event, time, location…";
+    const filter = document.createElement("select");
+    filter.className = "zero-field";
+    [
+        ["all", currentLanguage === "vi" ? "TẤT CẢ SỰ KIỆN" : "ALL EVENTS"],
+        ["important", currentLanguage === "vi" ? "ĐÃ ĐÁNH DẤU QUAN TRỌNG" : "IMPORTANT ONLY"]
+    ].forEach(([value, label]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        filter.appendChild(option);
+    });
+    toolbar.append(search, filter);
 
     const wrapper = document.createElement("div");
     wrapper.className = "zero-card";
-
-
     const heading = document.createElement("h3");
-    heading.textContent = currentLanguage === "vi"
-        ? "DIỄN BIẾN VỤ VIỆC"
-        : "SEQUENCE OF EVENTS";
-
-
+    heading.textContent = currentLanguage === "vi" ? "DIỄN BIẾN VỤ VIỆC" : "SEQUENCE OF EVENTS";
     const timeline = document.createElement("div");
     timeline.className = "zero-timeline";
 
-
-    events.forEach((event, index) => {
-        const item = document.createElement("article");
-        item.className = "zero-timeline-item";
-
-
-        const time = document.createElement("time");
-        time.textContent = getEventTime(event)
-            || (currentLanguage === "vi" ? "Chưa xác định thời gian" : "Time unknown");
-
-
-        const title = document.createElement("h3");
-        title.textContent = getEventTitle(event);
-
-
-        const description = document.createElement("p");
-        description.textContent = localize(event.description)
-            || localize(event.details)
-            || (currentLanguage === "vi"
-                ? "Chưa có mô tả cho sự kiện này."
-                : "No description available.");
-
-
-        item.append(time, title, description);
-
-
-        const location = localize(event.location);
-
-
-        if (location) {
-            const place = document.createElement("p");
-            place.className = "zero-muted";
-            place.style.marginTop = "8px";
-            place.textContent = `${currentLanguage === "vi" ? "Địa điểm" : "Location"}: ${location}`;
-            item.appendChild(place);
+    const draw = () => {
+        timeline.innerHTML = "";
+        importantIds = readImportant();
+        const query = search.value.trim().toLocaleLowerCase();
+        const filtered = indexedEvents.filter(({ event, id }) => {
+            const haystack = [getEventTime(event), getEventTitle(event), localize(event.description), localize(event.location), localize(event.source)].join(" ").toLocaleLowerCase();
+            return (!query || haystack.includes(query)) && (filter.value !== "important" || importantIds.includes(id));
+        });
+        if (count) count.textContent = currentLanguage === "vi"
+            ? `${filtered.length}/${events.length} SỰ KIỆN`
+            : `${filtered.length}/${events.length} EVENTS`;
+        if (!filtered.length) {
+            const empty = document.createElement("div");
+            empty.className = "zero-empty";
+            empty.textContent = currentLanguage === "vi" ? "Không tìm thấy sự kiện phù hợp." : "No matching events.";
+            timeline.appendChild(empty);
+            return;
         }
 
-
-        const source = localize(event.source);
-
-
-        if (source) {
-            const sourceText = document.createElement("p");
-            sourceText.className = "zero-muted";
-            sourceText.style.marginTop = "5px";
-            sourceText.textContent = `${currentLanguage === "vi" ? "Nguồn thông tin" : "Source"}: ${source}`;
-            item.appendChild(sourceText);
-        }
-
-
-        timeline.appendChild(item);
-    });
-
-
+        filtered.forEach(({ event, id }) => {
+            const item = document.createElement("article");
+            item.className = "zero-timeline-item";
+            if (importantIds.includes(id)) item.classList.add("is-important");
+            const top = document.createElement("div");
+            top.className = "zero-timeline-item-top";
+            const time = document.createElement("time");
+            time.textContent = getEventTime(event) || (currentLanguage === "vi" ? "Chưa xác định thời gian" : "Time unknown");
+            const pin = document.createElement("button");
+            pin.type = "button";
+            pin.className = "zero-timeline-pin";
+            const marked = importantIds.includes(id);
+            pin.textContent = marked
+                ? (currentLanguage === "vi" ? "★ ĐÃ ĐÁNH DẤU" : "★ PINNED")
+                : (currentLanguage === "vi" ? "☆ ĐÁNH DẤU" : "☆ PIN EVENT");
+            pin.setAttribute("aria-pressed", String(marked));
+            pin.addEventListener("click", () => {
+                const current = readImportant();
+                const next = current.includes(id) ? current.filter(value => value !== id) : [...current, id];
+                try { localStorage.setItem(importantKey, JSON.stringify(next)); }
+                catch (error) { console.warn("Timeline pin could not be saved:", error); }
+                updateLog(currentLanguage === "vi" ? (next.includes(id) ? "Đã đánh dấu mốc thời gian quan trọng." : "Đã bỏ đánh dấu mốc thời gian.") : (next.includes(id) ? "Pinned an important timeline event." : "Unpinned a timeline event."));
+                renderTimeline();
+                if (window.ZeroFileUpgrades?.updateProgressSteps) window.ZeroFileUpgrades.updateProgressSteps();
+            });
+            top.append(time, pin);
+            const title = document.createElement("h3");
+            title.textContent = getEventTitle(event);
+            const description = document.createElement("p");
+            description.textContent = localize(event.description) || localize(event.details) || (currentLanguage === "vi" ? "Chưa có mô tả cho sự kiện này." : "No description available.");
+            item.append(top, title, description);
+            const location = localize(event.location);
+            if (location) {
+                const place = document.createElement("p");
+                place.className = "zero-muted";
+                place.style.marginTop = "8px";
+                place.textContent = `${currentLanguage === "vi" ? "Địa điểm" : "Location"}: ${location}`;
+                item.appendChild(place);
+            }
+            const source = localize(event.source);
+            if (source) {
+                const sourceText = document.createElement("p");
+                sourceText.className = "zero-muted";
+                sourceText.style.marginTop = "5px";
+                sourceText.textContent = `${currentLanguage === "vi" ? "Nguồn thông tin" : "Source"}: ${source}`;
+                item.appendChild(sourceText);
+            }
+            timeline.appendChild(item);
+        });
+    };
+    search.addEventListener("input", draw);
+    filter.addEventListener("change", draw);
     wrapper.append(heading, timeline);
-    container.appendChild(wrapper);
+    container.append(toolbar, wrapper);
+    draw();
 }
-
-
 
 
 function showTimelineView() {
@@ -3800,10 +3829,11 @@ function showOverviewView() {
 
 function openInvestigationSection(sectionName) {
     if (sectionName === "culprit" && !isQuizComplete()) {
+        const requiredQuestions = getQuizStats().total;
         showToast(
             currentLanguage === "vi"
-                ? "Hãy hoàn thành đủ 10 câu hỏi trước khi chọn thủ phạm."
-                : "Complete all 10 questions before selecting a culprit.",
+                ? `Hãy hoàn thành đủ ${requiredQuestions} câu hỏi của hồ sơ trước khi chọn thủ phạm.`
+                : `Complete all ${requiredQuestions} questions in this case before selecting a culprit.`,
             "error"
         );
         sectionName = "quiz";
@@ -3859,6 +3889,7 @@ function openInvestigationSection(sectionName) {
 
 
     setActiveNavigation(sectionName);
+    try { localStorage.setItem(`zeroFile.lastActiveSection.${currentCaseId}`, sectionName); } catch (_) {}
     updateInvestigationProgress();
 }
 
@@ -3947,13 +3978,23 @@ function updateInvestigationProgress() {
     const culpritState = getSavedCulpritSelection();
     const hasConclusion = Boolean(culpritState?.submitted && culpritState?.correct);
 
+    const readUpgradeList = key => {
+        try {
+            const value = JSON.parse(localStorage.getItem(key) || "[]");
+            return Array.isArray(value) ? value.length > 0 : false;
+        } catch (_) { return false; }
+    };
     const completedByStep = {
         overview: true,
         documents: hasDocuments,
         evidence: hasEvidence,
         timeline: hasTimeline,
         quiz: hasQuiz,
-        culprit: hasConclusion
+        culprit: hasConclusion,
+        "zfu-board": readUpgradeList(`zeroFile.boardLinks.${currentCaseId}`),
+        "zfu-compare": readUpgradeList(`zeroFile.comparisons.${currentCaseId}`),
+        "zfu-interview": readUpgradeList(`zeroFile.interviews.${currentCaseId}`),
+        "zfu-journal": readUpgradeList(`zeroFile.journal.${currentCaseId}`)
     };
 
     let completed = 0;
@@ -3972,6 +4013,9 @@ function updateInvestigationProgress() {
     const text = $("#progress-percent");
     if (circle) circle.style.setProperty("--progress", `${percentage}%`);
     if (text) text.textContent = `${percentage}%`;
+
+    window.ZeroFileUpgrades?.updateAchievements?.();
+    window.ZeroFileUpgrades?.updateProgressSteps?.();
 
     syncProgressToAPI({
         caseId: currentCaseId,
@@ -4117,9 +4161,47 @@ function isQuizComplete() {
             id: String(question.id ?? `${type}_${index + 1}`)
         }))
     );
-    return allQuestions.length >= 10 && allQuestions.every(item =>
+    // Earlier files contain two rounds (10 questions); later files may contain
+    // one complete round (5 questions). Completion follows the data actually
+    // present in the selected case instead of a hard-coded question count.
+    return allQuestions.length > 0 && allQuestions.every(item =>
         Boolean(quizSession[`${item.type}:${item.id}`]?.selected)
     );
+}
+
+function getQuizStats() {
+    const types = ["deduction", "report"];
+    const questions = types.flatMap(type => getQuizQuestions(type).map((question, index) => ({
+        type,
+        id: String(question.id ?? `${type}_${index + 1}`),
+        question
+    })));
+    let answered = 0;
+    let correct = 0;
+    let earnedPoints = 0;
+    let possiblePoints = 0;
+    questions.forEach(item => {
+        const points = Number(item.question.points) || 100;
+        possiblePoints += points;
+        const state = quizSession[`${item.type}:${item.id}`];
+        if (!state?.selected) return;
+        answered++;
+        const options = normalizeQuizOptions(item.question);
+        const correctId = normalizeCorrectAnswer(item.question, options);
+        if (correctId && String(state.selected) === correctId) {
+            correct++;
+            earnedPoints += points;
+        }
+    });
+    return {
+        total: questions.length,
+        answered,
+        correct,
+        earnedPoints,
+        possiblePoints,
+        accuracy: possiblePoints ? Math.round(earnedPoints / possiblePoints * 100) : 0,
+        complete: questions.length > 0 && answered === questions.length
+    };
 }
 
 function quizText(value) {
@@ -4289,12 +4371,29 @@ function renderQuiz() {
         const questionText = quizText(question.question ?? question.title);
         const hint = quizText(question.hint);
         const optionMarkup = options.map(option => `
-            <label class="zero-quiz-option">
+            <label class="zero-quiz-option ${state.selected === option.id ? "is-selected" : ""}">
                 <input type="radio" name="zero-quiz-${quizEscape(key)}" value="${quizEscape(option.id)}" ${state.selected === option.id ? "checked" : ""} >
                 <span><strong>${quizEscape(option.id)}.</strong> ${quizEscape(option.label)}</span>
             </label>
         `).join("");
-        const resultMarkup = "";
+        const correctId = normalizeCorrectAnswer(question, options);
+        const selectedOption = options.find(option => option.id === state.selected);
+        const correctOption = options.find(option => option.id === correctId);
+        let resultMarkup = "";
+        if (state.selected) {
+            const isCorrect = Boolean(correctId) && state.selected === correctId;
+            const questionExplanation = quizText(question.explanation ?? question.feedback);
+            const selectedFeedback = selectedOption?.feedback || "";
+            const correctFeedback = correctOption?.feedback || questionExplanation;
+            resultMarkup = `
+                <div class="zero-quiz-feedback ${isCorrect ? "correct" : "incorrect"}" role="status" aria-live="polite">
+                    <strong>${quizEscape(isCorrect ? (isVi ? "✓ CHÍNH XÁC" : "✓ CORRECT") : (isVi ? "✕ CHƯA CHÍNH XÁC" : "✕ NOT CORRECT"))}</strong>
+                    ${selectedFeedback ? `<p>${quizEscape(selectedFeedback)}</p>` : ""}
+                    ${!isCorrect && correctOption ? `<p><strong>${quizEscape(isVi ? "ĐÁP ÁN PHÙ HỢP:" : "SUPPORTED ANSWER:")} ${quizEscape(correctOption.id)}.</strong> ${quizEscape(correctOption.label)}</p>` : ""}
+                    ${!isCorrect && correctFeedback && correctFeedback !== selectedFeedback ? `<p>${quizEscape(correctFeedback)}</p>` : ""}
+                    ${isCorrect && questionExplanation && questionExplanation !== selectedFeedback ? `<p>${quizEscape(questionExplanation)}</p>` : ""}
+                </div>`;
+        }
 
         return `
             <article class="zero-quiz-question" data-quiz-question="${quizEscape(qid)}">
@@ -4320,7 +4419,8 @@ function renderQuiz() {
         if (activeQuizType === "deduction" && report.length) {
             footerMarkup = `<div class="zero-quiz-next"><p>${quizEscape(isVi ? "Bạn đã chọn đủ 5 câu đầu tiên. Tiếp tục sang 5 câu còn lại nhé." : "All five answers are selected. Continue to the remaining five questions.")}</p><button class="zero-quiz-action primary" data-next-quiz-batch>${quizEscape(isVi ? "TIẾP TỤC 5 CÂU TIẾP THEO" : "CONTINUE TO THE NEXT 5")}</button></div>`;
         } else if (isQuizComplete()) {
-            footerMarkup = `<div class="zero-quiz-next"><p>${quizEscape(isVi ? "Bạn đã chọn đủ cả 10 câu. Bây giờ hãy chuyển sang phần chọn hung thủ." : "All 10 questions have been answered. You can now proceed to culprit selection.")}</p><button class="zero-quiz-action primary" data-open-culprit>${quizEscape(isVi ? "TIẾP TỤC: CHỌN HUNG THỦ" : "CONTINUE: CHOOSE THE CULPRIT")}</button></div>`;
+            const totalAnswered = getQuizStats().total;
+            footerMarkup = `<div class="zero-quiz-next"><p>${quizEscape(isVi ? `Bạn đã trả lời đủ ${totalAnswered} câu hỏi của hồ sơ. Bây giờ hãy chuyển sang phần chọn thủ phạm.` : `All ${totalAnswered} questions in this case have been answered. You can now proceed to culprit selection.`)}</p><button class="zero-quiz-action primary" data-open-culprit>${quizEscape(isVi ? "TIẾP TỤC: CHỌN THỦ PHẠM" : "CONTINUE: SELECT THE RESPONSIBLE PERSON")}</button></div>`;
         } else {
             footerMarkup = `<div class="zero-quiz-next"><p>${quizEscape(isVi ? "Chọn đủ 5 câu ở lượt này để mở bước tiếp theo." : "Select answers for all five questions in this round to unlock the next step.")}</p></div>`;
         }
@@ -4328,11 +4428,20 @@ function renderQuiz() {
         footerMarkup = `<div class="zero-quiz-next"><p>${quizEscape(isVi ? "Chỉ cần chọn đáp án cho đủ 5 câu. Đúng hay sai không ảnh hưởng đến việc chuyển bước." : "Simply select an answer for all five questions. Correctness does not affect progression.")}</p></div>`;
     }
 
+    const overallStats = getQuizStats();
+    const scoreSummary = `
+        <div class="zero-quiz-scorebar">
+            <div><strong>${overallStats.correct}/${overallStats.answered}</strong><span>${quizEscape(isVi ? "CÂU ĐÚNG / ĐÃ TRẢ LỜI" : "CORRECT / ANSWERED")}</span></div>
+            <div class="zero-quiz-score-track"><span style="width:${overallStats.accuracy}%"></span></div>
+            <div><strong>${overallStats.earnedPoints}/${overallStats.possiblePoints}</strong><span>${quizEscape(isVi ? "ĐIỂM" : "POINTS")}</span></div>
+        </div>`;
+
     container.innerHTML = `
         <div class="zero-quiz-summary">
             <span>${quizEscape(activeQuizType === "deduction" ? labels.deduction : labels.secondBatch)}</span>
             <span>${quizEscape(isVi ? "ĐÃ CHỌN" : "ANSWERED")}: ${checkedCount}/${questions.length}</span>
         </div>
+        ${scoreSummary}
         ${questionMarkup}
         ${footerMarkup}
     `;
@@ -4346,7 +4455,7 @@ function renderQuiz() {
                 persistQuizSession();
                 updateInvestigationProgress();
                 if (isQuizComplete()) {
-                    // The tenth answer immediately opens culprit selection, regardless of correctness.
+                    // The final available answer immediately opens culprit selection, regardless of correctness.
                     openInvestigationSection("culprit");
                     const mainContent = $(".main-content");
                     if (mainContent) mainContent.scrollTo({ top: 0, behavior: "smooth" });
@@ -4528,7 +4637,31 @@ function renderCulpritSelection() {
         if (requireConfirmation && !window.confirm(confirmMessage)) return;
 
         const correct = selected.length === correctIds.length && selected.every((id,index) => id === correctIds[index]);
-        saveCulpritSelection({ selectedIds: selected, submitted: true, correct, submittedAt: new Date().toISOString() });
+        const quizStats = getQuizStats();
+        const branch = correct && quizStats.accuracy >= 80
+            ? "perfect"
+            : (correct || quizStats.accuracy >= 60 ? "partial" : "unresolved");
+        const endingRecord = {
+            caseId: currentCaseId,
+            branch,
+            culpritCorrect: correct,
+            selectedIds: selected,
+            correctIds,
+            quizAccuracy: quizStats.accuracy,
+            quizCorrect: quizStats.correct,
+            quizAnswered: quizStats.answered,
+            quizTotal: quizStats.total,
+            earnedPoints: quizStats.earnedPoints,
+            possiblePoints: quizStats.possiblePoints,
+            submittedAt: new Date().toISOString()
+        };
+        saveCulpritSelection({ selectedIds: selected, submitted: true, correct, submittedAt: endingRecord.submittedAt });
+        try {
+            localStorage.setItem(`zeroFile.ending.${currentCaseId}`, JSON.stringify(endingRecord));
+        } catch (error) {
+            console.warn("Unable to persist conclusion branch:", error);
+        }
+        document.dispatchEvent(new CustomEvent("zero-file-case-ended", { detail: endingRecord }));
 
         try {
             const key = "zeroFile.completedCases";
@@ -4541,7 +4674,7 @@ function renderCulpritSelection() {
         }
 
         updateLog(correct ? (isVi ? "Đã xác định đúng người chịu trách nhiệm trong hồ sơ." : "Correctly identified the responsible party.") : (isVi ? "Đã xác nhận lựa chọn; kết quả chưa khớp với chứng cứ." : "Culprit selection confirmed; the result did not match the evidence."));
-        window.location.href = `cases.html?result=${correct ? "solved" : "unsolved"}&case=${encodeURIComponent(currentCaseId)}`;
+        window.location.href = `cases.html?result=${correct ? "solved" : "unsolved"}&case=${encodeURIComponent(currentCaseId)}&ending=${branch}`;
     });
 }
 
@@ -4719,6 +4852,13 @@ async function initApplication() {
 
 
         showOverviewView();
+        const savedSection = localStorage.getItem(`zeroFile.lastActiveSection.${currentCaseId}`);
+        const coreSections = ["overview", "documents", "characters", "evidence", "timeline", "quiz", "culprit"];
+        if (savedSection && coreSections.includes(savedSection) && savedSection !== "overview") {
+            if (savedSection !== "culprit" || isQuizComplete()) openInvestigationSection(savedSection);
+        }
+        window.__zeroFileCaseReady = true;
+        document.dispatchEvent(new CustomEvent("zero-file-case-ready", { detail: { caseId: currentCaseId } }));
 
 
         console.log("----------------------------------");

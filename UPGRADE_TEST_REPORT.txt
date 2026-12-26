@@ -1,0 +1,33 @@
+THE ZERO FILE — RELEASE CHECK REPORT
+
+Source basis: THE-ZERO-FILE.rar uploaded in this conversation.
+
+Static checks performed on the final package:
+- JavaScript syntax: all JavaScript files under js/ pass `node --check`.
+- JSON parsing: all JSON files parse successfully.
+- Case data audit: 14 case records preserved; 85 quiz questions found.
+- Quiz audit: every correct answer resolves to one available option across array and object option formats; numeric indexes and letter IDs are supported.
+- Culprit audit: all configured responsible-character IDs exist in their corresponding case character lists.
+- Image audit: 10 case covers and 34 character portraits have matching WebP files; referenced image paths are valid.
+- Missing image references in case data: none remain. The missing CASE #001 victim portrait is intentionally left blank so the interface uses its monogram fallback rather than a broken image.
+- Image conversion: 10 cover images and 34 portraits were converted to WebP while original PNG files were retained as fallbacks.
+- CSS syntax: all CSS files parse with zero parser errors.
+- HTML resource audit: all 58 local stylesheet and script references in the main HTML pages resolve to files in the package.
+- GitHub safety: a root .gitignore is included for .env, local databases, dependencies, and log files. Only .env.example templates are packaged.
+
+Functional work included:
+- Interactive evidence board and saved links.
+- Evidence/document/timeline cross-check with source snapshots.
+- Character interview notebook with source preview, assessment (supports / contradicts / insufficient evidence), and saved snapshots of statements and linked sources.
+- Quiz feedback, explanations, point totals, and case-specific completion counts.
+- Three conclusion branches: perfect, partial, unresolved.
+- Journal, activity history, export-to-JSON, and achievements.
+- Saved active section/resume behavior and mobile/reduced-motion styles.
+
+Source limitations:
+- The uploaded archive contains case cover artwork for CASE #001–#010 only. CASE #011–#014 use a correctly numbered/title fallback until their dedicated cover art is supplied.
+- The uploaded archive does not contain a portrait for Nguyễn Minh An (CASE #001). The interface uses a name-initial fallback; no other character portrait is substituted.
+
+Runtime verification limitation:
+- A local headless Chromium smoke test could not be completed because Chromium failed to start reliably in this packaging environment (zygote/DBus errors; it produced no DOM output).
+- Therefore, the final package has passed syntax, data, image-reference, CSS, and HTML-resource audits, but has not been fully exercised through real browser interactions and has not been verified on the user's GitHub Pages deployment.

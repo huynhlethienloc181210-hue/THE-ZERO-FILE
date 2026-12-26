@@ -192,10 +192,10 @@
     const declaredCover = caseFile.image || "";
     const coverBase = `assets/avatars/cases/case_${caseNumber}`;
     const coverCandidates = [...new Set([
-      `${coverBase}.png`,
       `${coverBase}.webp`,
-      `${coverBase}.svg`,
-      declaredCover
+      declaredCover,
+      `${coverBase}.png`,
+      `${coverBase}.svg`
     ].filter(Boolean))];
     let coverAttempt = 0;
     coverImage.alt = localized(caseFile.title) || `CASE ${caseFile.number || ""}`;
@@ -324,6 +324,8 @@
     const panel = document.createElement("section");
     panel.className = `archive-result-panel ${result === "solved" ? "is-solved" : "is-unsolved"}`;
     panel.setAttribute("role", "status");
+    let endingRecord = null;
+    try { endingRecord = JSON.parse(localStorage.getItem(`zeroFile.ending.${caseId}`) || "null"); } catch (_) {}
     panel.setAttribute("aria-live", "polite");
 
     const heading = document.createElement("p");
@@ -331,10 +333,17 @@
     heading.textContent = result === "solved"
       ? (language === "vi" ? "KẾT QUẢ ĐIỀU TRA · ĐÃ XÁC NHẬN" : "INVESTIGATION RESULT · CONFIRMED")
       : (language === "vi" ? "KẾT QUẢ ĐIỀU TRA · CHƯA CHÍNH XÁC" : "INVESTIGATION RESULT · NOT CORRECT");
+    const branchTitles = {
+      perfect: language === "vi" ? "ĐIỀU TRA HOÀN HẢO" : "PERFECT INVESTIGATION",
+      partial: language === "vi" ? "ĐÃ LÀM RÕ MỘT PHẦN" : "PARTIALLY RESOLVED",
+      unresolved: language === "vi" ? "HỒ SƠ CHƯA ĐƯỢC GIẢI QUYẾT" : "CASE UNRESOLVED"
+    };
     const title = document.createElement("h2");
-    title.textContent = result === "solved"
-      ? (language === "vi" ? "HỒ SƠ ĐÃ ĐƯỢC GIẢI QUYẾT" : "CASE CONCLUDED")
-      : (language === "vi" ? "KẾT LUẬN CHƯA CHÍNH XÁC" : "CONCLUSION NOT CORRECT");
+    title.textContent = endingRecord?.branch
+      ? (branchTitles[endingRecord.branch] || branchTitles.unresolved)
+      : (result === "solved"
+          ? (language === "vi" ? "HỒ SƠ ĐÃ ĐƯỢC GIẢI QUYẾT" : "CASE CONCLUDED")
+          : (language === "vi" ? "KẾT LUẬN CHƯA CHÍNH XÁC" : "CONCLUSION NOT CORRECT"));
     const body = document.createElement("p");
     body.className = "archive-result-body";
 
@@ -349,7 +358,9 @@
     const solution = caseFile?.solution || {};
     const correctIds = Array.isArray(selection.correctCharacterIds)
       ? selection.correctCharacterIds
-      : (Array.isArray(solution.culpritCharacterIds) ? solution.culpritCharacterIds : []);
+      : selection.correctCharacterId
+        ? [selection.correctCharacterId]
+        : (Array.isArray(solution.culpritCharacterIds) ? solution.culpritCharacterIds : []);
     const correctNames = correctIds.map(id => {
       const suspect = (selection.suspects || []).find(item => item.characterId === id);
       const character = (caseFile?.characters || []).find(item => item.id === id);
@@ -379,6 +390,21 @@
           : "CASE NOTE: Only findings directly supported by evidence should be treated as established. Unverified points remain open for further investigation.");
 
     panel.append(heading, title, body);
+    if (endingRecord) {
+      const score = document.createElement("p");
+      score.className = "archive-result-detail";
+      score.textContent = language === "vi"
+        ? `Kết quả trắc nghiệm: ${endingRecord.quizCorrect || 0}/${endingRecord.quizTotal || 0} câu đúng · ${endingRecord.quizAccuracy || 0}% điểm.`
+        : `Quiz result: ${endingRecord.quizCorrect || 0}/${endingRecord.quizTotal || 0} correct · ${endingRecord.quizAccuracy || 0}% score.`;
+      const branchNote = document.createElement("p");
+      branchNote.className = "archive-result-detail archive-result-branch";
+      branchNote.textContent = endingRecord.branch === "perfect"
+        ? (language === "vi" ? "Bạn đã đưa ra kết luận được chứng cứ hỗ trợ và hoàn thành phần suy luận với kết quả nổi bật." : "Your conclusion is supported by the evidence, with a strong deduction score.")
+        : endingRecord.branch === "partial"
+          ? (language === "vi" ? "Một phần vụ việc đã được làm rõ. Hãy xem lại những câu hỏi hoặc chứng cứ còn thiếu để hoàn thiện kết luận." : "Part of the case has been clarified. Review unresolved questions and evidence to complete the conclusion.")
+          : (language === "vi" ? "Kết luận chưa đủ căn cứ. Bạn có thể chơi lại hồ sơ và xem lại các nguồn trước khi đưa ra nhận định mới." : "The conclusion is not sufficiently supported. Replay the case and review the sources before making a new finding.");
+      panel.append(score, branchNote);
+    }
     if (selectedNames.length) {
       const chosen = document.createElement("p");
       chosen.className = "archive-result-detail";

@@ -86,7 +86,7 @@
       "id": "case_001",
       "number": "001",
       "chapterId": "chapter_01",
-      "image": "assets/avatars/cases/case_001.png",
+      "image": "assets/avatars/cases/case_001.webp",
       "victim": {
         "vi": "Nguyễn Minh An",
         "en": "Nguyen Minh An"
@@ -104,7 +104,7 @@
           "vi": "Nhân viên quản lý hồ sơ AR-017 tại Central Archive. Có đăng ký làm thêm trong ngày xảy ra vụ việc. Thời điểm rời khỏi tòa nhà chưa được xác nhận.",
           "en": "Records management officer AR-017 at Central Archive. Registered for overtime on the day of the incident. The actual time of departure has not been confirmed."
         },
-        "image": "assets/avatars/characters/001.Nguyen_Minh_An.webp"
+        "image": ""
       },
       "title": {
         "vi": "Kho lưu trữ im lặng",
@@ -267,7 +267,7 @@
         {
           "id": "character_001",
           "code": "CHAR-001",
-          "image": "assets/avatars/characters/001.Nguyen_Minh_An.webp",
+          "image": "",
           "name": {
             "vi": "Nguyễn Minh An",
             "en": "Nguyen Minh An"
@@ -1448,7 +1448,7 @@
         "vi": "Trung bình",
         "en": "Medium"
       },
-      "image": "assets/avatars/cases/case_002.png",
+      "image": "assets/avatars/cases/case_002.webp",
       "primaryTask": {
         "vi": "Xác định diễn biến bàn giao và làm rõ thời điểm tập tài liệu biến mất.",
         "en": "Reconstruct the handover process and establish when the project file disappeared."
@@ -2790,7 +2790,7 @@
       "id": "case_003",
       "number": "003",
       "chapterId": "chapter_02",
-      "image": "assets/avatars/cases/case_003.png",
+      "image": "assets/avatars/cases/case_003.webp",
       "victim": {
         "vi": "Nguyễn Minh An",
         "en": "Nguyen Minh An"
@@ -3969,7 +3969,7 @@
       "id": "case_004",
       "number": "004",
       "chapterId": "chapter_03",
-      "image": "assets/avatars/cases/case_004.png",
+      "image": "assets/avatars/cases/case_004.webp",
       "title": {
         "vi": "Bí mật tầng 17",
         "en": "The Secret of Floor 17"
@@ -4777,7 +4777,7 @@
       "id": "case_005",
       "number": "005",
       "chapterId": "chapter_03",
-      "image": "assets/avatars/cases/case_005.png",
+      "image": "assets/avatars/cases/case_005.webp",
       "title": {
         "vi": "Bức thư không người gửi",
         "en": "The Letter with No Sender"
@@ -5636,7 +5636,7 @@
       "id": "case_006",
       "number": "006",
       "chapterId": "chapter_03",
-      "image": "assets/avatars/cases/case_006.png",
+      "image": "assets/avatars/cases/case_006.webp",
       "title": {
         "vi": "Dấu vết trong phòng thí nghiệm",
         "en": "Traces in the Laboratory"
@@ -6444,7 +6444,7 @@
       "id": "case_007",
       "number": "007",
       "chapterId": "chapter_03",
-      "image": "assets/avatars/cases/case_007.png",
+      "image": "assets/avatars/cases/case_007.webp",
       "title": {
         "vi": "Người quan sát vô danh",
         "en": "The Anonymous Observer"
@@ -7303,7 +7303,7 @@
       "id": "case_008",
       "number": "008",
       "chapterId": "chapter_04",
-      "image": "assets/avatars/cases/case_008.png",
+      "image": "assets/avatars/cases/case_008.webp",
       "title": {
         "vi": "Chiếc chìa khóa thứ hai",
         "en": "The Second Key"
@@ -8111,7 +8111,7 @@
       "id": "case_009",
       "number": "009",
       "chapterId": "chapter_04",
-      "image": "assets/avatars/cases/case_009.png",
+      "image": "assets/avatars/cases/case_009.webp",
       "title": {
         "vi": "Mật mã dưới lớp bụi",
         "en": "The Cipher Beneath the Dust"
@@ -8970,7 +8970,7 @@
       "id": "case_010",
       "number": "010",
       "chapterId": "chapter_04",
-      "image": "assets/avatars/cases/case_010.png",
+      "image": "assets/avatars/cases/case_010.webp",
       "title": {
         "vi": "Cuộc hẹn lúc nửa đêm",
         "en": "The Midnight Appointment"
@@ -9778,7 +9778,7 @@
       "id": "case_011",
       "number": "011",
       "chapterId": "chapter_04",
-      "image": "assets/avatars/cases/case_011.png",
+      "image": "",
       "title": {
         "vi": "Bản ghi bị chỉnh sửa",
         "en": "The Altered Recording"
@@ -10637,7 +10637,7 @@
       "id": "case_012",
       "number": "012",
       "chapterId": "chapter_04",
-      "image": "assets/avatars/cases/case_012.png",
+      "image": "",
       "title": {
         "vi": "Căn phòng không có trong bản vẽ",
         "en": "The Room Missing from the Blueprint"
@@ -11445,7 +11445,7 @@
       "id": "case_013",
       "number": "013",
       "chapterId": "chapter_04",
-      "image": "assets/avatars/cases/case_013.png",
+      "image": "",
       "title": {
         "vi": "Mạng lưới sau bức tường",
         "en": "The Network Behind the Wall"
@@ -12253,7 +12253,7 @@
       "id": "case_014",
       "number": "014",
       "chapterId": "chapter_04",
-      "image": "assets/avatars/cases/case_014.png",
+      "image": "",
       "title": {
         "vi": "Hồ sơ cuối cùng: The Zero File",
         "en": "The Final File: The Zero File"
